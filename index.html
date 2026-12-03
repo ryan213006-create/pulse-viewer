@@ -43,6 +43,7 @@ aside{align-self:start;padding-right:24px;border-right:1px solid var(--line)}mai
 summary{padding:12px 0;font-weight:700;font-size:16px}summary span{font-size:14px;font-weight:400;color:var(--signal);margin-left:6px}
 details.fgroup,.score-filters{border-top:1px solid var(--line);margin-bottom:12px}.score-filters .fgroup{margin:10px 0 18px}
 .seg{display:flex;gap:5px}.seg button{flex:1;font-size:15px;min-height:44px;background:var(--panel);border:1px solid var(--control-line);border-radius:5px;color:var(--ink2);padding:6px 3px}
+.domain-seg{max-width:460px;margin:0 0 18px}.domain-seg .n{font-size:13px;font-weight:400;color:var(--ink3);font-variant-numeric:tabular-nums}
 .seg button.on{border-color:var(--signal);background:var(--selected);color:var(--signal-dim);font-weight:700;box-shadow:inset 0 -2px var(--signal)}
 .reset{width:100%;padding:12px 6px;margin-top:8px;font-size:15px;border:1px solid var(--control-line);border-radius:6px;background:var(--clear);color:var(--ink2)}
 .unknown-toggle{display:flex;align-items:center;gap:8px;font-size:16px;margin:12px 0 6px;cursor:pointer}.unknown-toggle input{width:20px;height:20px;accent-color:var(--signal)}
@@ -229,7 +230,7 @@ dialog{color:var(--ink);background:var(--panel);border:1px solid var(--line);fon
   </aside>
 
   <main id="main">
-    <section class="search-area" aria-label="搜尋文獻"><div class="section-heading"><div><h1>探索院前實證</h1></div><p>從文獻出發，讓專業判讀更有依據。</p></div>
+    <section class="search-area" aria-label="搜尋文獻"><div class="seg domain-seg" role="group" aria-label="文獻領域" id="f-domain" hidden><button type="button" data-v="all">全部</button><button type="button" data-v="ems">院前救護</button><button type="button" data-v="fire">消防</button></div><div class="section-heading"><div><h1>探索院前實證</h1></div><p>從文獻出發，讓專業判讀更有依據。</p></div>
     <div class="fgroup">
       <label class="flabel" for="q">關鍵字（標題）</label>
       <div class="search-row"><input class="search" id="q" placeholder="中英文關鍵字皆可…" autocomplete="off">
@@ -278,6 +279,15 @@ dialog{color:var(--ink);background:var(--panel);border:1px solid var(--line);fon
     <tr><td>1</td><td>病例系列、無方法學細節、會議摘要、嚴重偏誤或樣本數極小</td></tr>
   </table>
 
+  <h3>消防文獻的兩個分數（選「消防」時顯示為實務／訓練）</h3>
+  <table>
+    <tr><td>實務 3</td><td>文章本身提出具體、可執行的做法（操作門檻、流程、措施、已驗證的介入）</td></tr>
+    <tr><td>實務 2</td><td>對現場人員或管理者有參考價值，但還不能直接套用（盛行率、風險因子、生理負荷、心理健康調查）</td></tr>
+    <tr><td>實務 1</td><td>與消防有關但離現場較遠（材料與感測器、環境工程、基礎醫學機轉）</td></tr>
+    <tr><td>訓練 3／2／1</td><td>本身就是訓練研究／結論可轉成訓練內容／只順帶提到訓練</td></tr>
+  </table>
+  <p style="font-size:14px;color:var(--ink3)">描述性與觀察性研究的實務分數最高 2 分（由程式規則限制）。主題屬病人照護與急救的文章歸在「院前救護」。</p>
+
   <h3>臨床相關（0–3）｜對院前實務的影響</h3>
   <table>
     <tr><td>3</td><td>直接改變院前處置決策（用藥、術式、流程、檢傷）</td></tr>
@@ -306,26 +316,80 @@ dialog{color:var(--ink);background:var(--panel);border:1px solid var(--line);fon
 <dialog class="detail" id="detail" aria-labelledby="detail-title"></dialog>
 
 <script src="pulse_data.js"></script>
+<script src="pulse_data_fire.js"></script>
 <script>
 if (typeof PULSE_DATA === "undefined" || typeof PULSE_META === "undefined") {
   document.getElementById("list").innerHTML =
     '<div class="empty"><b>資料載入中或載入失敗</b>請確認 pulse_data.js 與本頁在同一資料夾，然後重新整理。</div>';
   throw new Error("PULSE_DATA not loaded");
 }
+// ── 領域切換（2026-12-04）：全部／院前救護／消防 ──────────────────────────
+// 消防資料（pulse_data_fire.js）是選配：載不到就只有院前，切換鈕不出現，頁面與原本相同。
+// 切換時記住選擇並重新載入頁面——篩選鈕、統計、排序都是載入時依資料建立的，重載最單純可靠。
+const HAS_FIRE = typeof PULSE_FIRE_DATA !== "undefined" && typeof PULSE_FIRE_META !== "undefined";
+let DOMAIN = "ems";
+try { DOMAIN = (location.hash || "").slice(1) || localStorage.getItem("pulse-domain") || "ems"; } catch (e) {}
+if (!HAS_FIRE || !["all", "ems", "fire"].includes(DOMAIN)) DOMAIN = "ems";
+PULSE_DATA.forEach(a => { a.domain = "ems"; });
+if (HAS_FIRE) PULSE_FIRE_DATA.forEach(a => { a.domain = "fire"; });
+const D_DATA = DOMAIN === "ems" ? PULSE_DATA : DOMAIN === "fire" ? PULSE_FIRE_DATA : (() => {
+  const seen = new Set(PULSE_DATA.map(a => "" + a.pmid));      // 兩邊都收的文章只顯示院前那一筆
+  return PULSE_DATA.concat(PULSE_FIRE_DATA.filter(a => !seen.has("" + a.pmid)));
+})();
+const D_META = DOMAIN === "ems" ? PULSE_META : DOMAIN === "fire" ? PULSE_FIRE_META : {
+  total: D_DATA.length,
+  generated: [PULSE_META.generated, PULSE_FIRE_META.generated].sort().pop(),
+  coverage_start: [PULSE_META.coverage_start, PULSE_FIRE_META.coverage_start].filter(Boolean).sort()[0],
+  topic_order: [...new Set(PULSE_META.topic_order.concat(PULSE_FIRE_META.topic_order).filter(t => t !== "其他"))].concat(["其他"]),
+  design_label: Object.assign({}, PULSE_META.design_label, PULSE_FIRE_META.design_label),
+};
+// 兩個相關性分數的名稱：院前＝臨床／教育；消防＝實務／訓練（同一組欄位，意義依領域而定）
+const REL = a => (a && a.domain === "fire") ? ["實務", "訓練"] : ["臨床", "教育"];
+const REL_UI = DOMAIN === "fire" ? ["實務", "訓練"] : DOMAIN === "all" ? ["臨床／實務", "教育／訓練"] : ["臨床", "教育"];
+(function(){
+  const seg = document.getElementById("f-domain");
+  if (HAS_FIRE && seg) {
+    seg.hidden = false;
+    seg.querySelectorAll("button").forEach(b => {
+      const on = b.dataset.v === DOMAIN;
+      b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on));
+      const n = b.dataset.v === "ems" ? PULSE_DATA.length : b.dataset.v === "fire" ? PULSE_FIRE_DATA.length : null;
+      if (n !== null) b.insertAdjacentHTML("beforeend", ' <span class="n">' + n + "</span>");
+      b.onclick = () => {
+        if (b.dataset.v === DOMAIN) return;
+        try { localStorage.setItem("pulse-domain", b.dataset.v); } catch (e) {}
+        location.hash = b.dataset.v; location.reload();
+      };
+    });
+  }
+  if (DOMAIN !== "ems") {
+    const set = (sel, t) => { const el = document.querySelector(sel); if (el) el.textContent = t; };
+    set(".search-area h1", DOMAIN === "fire" ? "探索消防實證" : "探索院前與消防實證");
+    document.querySelectorAll("label.flabel").forEach(l => {
+      if (l.textContent.startsWith("臨床相關")) l.textContent = REL_UI[0] + "相關（≥）";
+      if (l.textContent.startsWith("教育相關")) l.textContent = REL_UI[1] + "相關（≥）";
+    });
+    set('option[value="clin"]', REL_UI[0] + "相關 高→低");
+    set('option[value="edu"]', REL_UI[1] + "相關 高→低");
+    const fc = document.getElementById("f-clin"), fe = document.getElementById("f-edu");
+    if (fc) fc.setAttribute("aria-label", REL_UI[0] + "相關門檻");
+    if (fe) fe.setAttribute("aria-label", REL_UI[1] + "相關門檻");
+  }
+})();
 (function(){
   const $ = s => document.querySelector(s);
   const state = { q:'', topics:new Set(), designs:new Set(),
     quality:0, clin:0, edu:0, review:0, sort:'quality', language:'zh', includeUnknown:false };
-  document.getElementById('stamp-date').textContent = PULSE_META.generated;
-  const COVER_START = PULSE_META.coverage_start || '2025/01';  // 2026-11-06：由 report.py 依資料最早上架月份產生，不再寫死
-  document.getElementById('stamp-range').textContent = COVER_START + ' ～ ' + String(PULSE_META.generated).replace(/-/g,'/');
+  document.getElementById('stamp-date').textContent = D_META.generated;
+  const COVER_START = D_META.coverage_start || '2025/01';  // 2026-11-06：由 report.py 依資料最早上架月份產生，不再寫死
+  document.getElementById('stamp-range').textContent = COVER_START + ' ～ ' + String(D_META.generated).replace(/-/g,'/');
   document.querySelectorAll('.cover-start').forEach(el => el.textContent = COVER_START);
-  document.getElementById('stamp-total').textContent = PULSE_META.total;
-  document.getElementById('cnt-total').textContent = PULSE_META.total;
+  document.getElementById('stamp-total').textContent = D_META.total;
+  document.getElementById('cnt-total').textContent = D_META.total;
   const topicCount = {};
-  PULSE_DATA.forEach(a => a.topics.forEach(t => topicCount[t]=(topicCount[t]||0)+1));
+  D_DATA.forEach(a => a.topics.forEach(t => topicCount[t]=(topicCount[t]||0)+1));
   const topicBox = $('#f-topic');
-  PULSE_META.topic_order.forEach(t=>{
+  D_META.topic_order.forEach(t=>{
     if(!topicCount[t]) return;
     const c=document.createElement('button');
     c.className='chip'; c.dataset.v=t;
@@ -335,7 +399,7 @@ if (typeof PULSE_DATA === "undefined" || typeof PULSE_META === "undefined") {
     topicBox.appendChild(c);
   });
   Object.keys(topicCount).forEach(t=>{
-    if(PULSE_META.topic_order.includes(t)) return;
+    if(D_META.topic_order.includes(t)) return;
     const c=document.createElement('button');
     c.className='chip'; c.dataset.v=t; c.style.borderColor='var(--amber)'; c.style.color='var(--amber)';
     c.title='字彙表外標籤（分類待統一）';
@@ -348,9 +412,9 @@ if (typeof PULSE_DATA === "undefined" || typeof PULSE_META === "undefined") {
   // 回顧／社論／勘誤等（a.doctype）的文章，歸到「非原始研究」那一顆，不再混在「待複核」裡。
   const dkey=a=>a.doctype?'non_research_article':a.design;
   const DLABEL_OVERRIDE={non_research_article:'非原始研究'};
-  const dlabel=d=>DLABEL_OVERRIDE[d]||PULSE_META.design_label[d]||d;
+  const dlabel=d=>DLABEL_OVERRIDE[d]||D_META.design_label[d]||d;
   const designCount={};
-  PULSE_DATA.forEach(a=>{const k=dkey(a);designCount[k]=(designCount[k]||0)+1;});
+  D_DATA.forEach(a=>{const k=dkey(a);designCount[k]=(designCount[k]||0)+1;});
   const designBox=$('#f-design');
   const dorder=['RCT','cluster_RCT','systematic_review_meta','cohort_prospective',
     'cohort_retrospective','case_control','cross_sectional','before_after',
@@ -394,7 +458,7 @@ if (typeof PULSE_DATA === "undefined" || typeof PULSE_META === "undefined") {
     if(state.q)items.push(['關鍵字：'+state.q,()=>{state.q='';$('#q').value='';}]);
     state.topics.forEach(t=>items.push([t,()=>state.topics.delete(t)]));
     state.designs.forEach(d=>items.push([dlabel(d),()=>state.designs.delete(d)]));
-    for(const [key,label] of [['quality','品質'],['clin','臨床'],['edu','教育']])if(state[key])items.push([label+' ≥ '+state[key],()=>state[key]=0]);
+    for(const [key,label] of [['quality','品質'],['clin',REL_UI[0]],['edu',REL_UI[1]]])if(state[key])items.push([label+' ≥ '+state[key],()=>state[key]=0]);
     $('#include-unknown').checked=state.includeUnknown;
     if(state.includeUnknown)items.push(['包含未判定',()=>state.includeUnknown=false]);
     if(state.review)items.push(['僅待複核',()=>state.review=0]);
@@ -462,13 +526,13 @@ if (typeof PULSE_DATA === "undefined" || typeof PULSE_META === "undefined") {
       (unknown?'<button class="score-help" aria-label="'+label+'未判定：模型依摘要無法判定。開啟評分說明" title="模型依摘要無法判定">?</button>':'')+'</span>';
   }
   function qdots(n){return score(n,5,'品質','quality');}
-  function relBar(n,cls){return score(n,3,cls==='c'?'臨床':'教育',cls==='c'?'clinical':'education');}
+  function relBar(n,cls,a){return score(n,3,REL(a)[cls==='c'?0:1],cls==='c'?'clinical':'education');}
   function esc(s){return (s==null?'':''+s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
   function render(){
     syncFilters();
-    const rows=PULSE_DATA.filter(match).sort(sorters[state.sort]);
+    const rows=D_DATA.filter(match).sort(sorters[state.sort]);
     $('#cnt').textContent=rows.length;
-    $('#unknown-count').textContent='目前結果中的未判定：品質 '+rows.filter(a=>isUnknown(a.quality)).length+' 篇 · 臨床 '+rows.filter(a=>isUnknown(a.rel_clinical)).length+' 篇 · 教育 '+rows.filter(a=>isUnknown(a.rel_education)).length+' 篇';
+    $('#unknown-count').textContent='目前結果中的未判定：品質 '+rows.filter(a=>isUnknown(a.quality)).length+' 篇 · '+REL_UI[0]+' '+rows.filter(a=>isUnknown(a.rel_clinical)).length+' 篇 · '+REL_UI[1]+' '+rows.filter(a=>isUnknown(a.rel_education)).length+' 篇';
     const list=$('#list');
     if(!rows.length){
       list.innerHTML='<div class="empty"><b>沒有符合的文獻</b>試著放寬篩選條件，或移除上方的已選條件。</div>';
@@ -483,8 +547,8 @@ if (typeof PULSE_DATA === "undefined" || typeof PULSE_META === "undefined") {
         (secondary?'<p class="ctitle-zh">'+esc(secondary)+'</p>':'')+'</div>'+flag+'</div>'+
         '<p class="cjournal">'+esc(a.journal)+(a.year?' · '+esc(a.year):'')+'</p>'+
         '<div class="cmeta"><span class="tag design">'+esc(a.design_label)+'</span>'+topics+'</div>'+
-        '<div class="card-bottom"><div class="crel">'+qdots(a.quality)+relBar(a.rel_clinical,'c')+
-        relBar(a.rel_education,'e')+(a.sample_size?' <span>n='+esc(a.sample_size)+'</span>':'')+'<button class="score-help-text">評分說明</button></div>'+
+        '<div class="card-bottom"><div class="crel">'+qdots(a.quality)+relBar(a.rel_clinical,'c',a)+
+        relBar(a.rel_education,'e',a)+(a.sample_size?' <span>n='+esc(a.sample_size)+'</span>':'')+'<button class="score-help-text">評分說明</button></div>'+
         '<div class="card-actions">'+(/^\d+$/.test(''+a.pmid)?'<a class="pubmed" href="https://pubmed.ncbi.nlm.nih.gov/'+encodeURIComponent(a.pmid)+'/" target="_blank" rel="noopener noreferrer">PubMed ↗</a>':(a.doi?'<a class="pubmed" href="https://doi.org/'+esc(a.doi)+'" target="_blank" rel="noopener noreferrer">DOI ↗</a>':''))+
         '<button class="view-analysis" aria-haspopup="dialog">查看分析 <span aria-hidden="true">→</span></button></div></div></article>';
     }).join('');
@@ -496,7 +560,7 @@ if (typeof PULSE_DATA === "undefined" || typeof PULSE_META === "undefined") {
   }
 
   function openDetail(pmid){
-    const a=PULSE_DATA.find(x=>''+x.pmid===''+pmid); if(!a) return;
+    const a=D_DATA.find(x=>''+x.pmid===''+pmid); if(!a) return;
     const [primary,secondary]=titles(a);
     const lim=a.limitations||{};
     const limMap={selection_bias:'選擇偏誤',confounding:'干擾因子',missing_data:'資料缺失',other:'其他限制'};
@@ -523,8 +587,8 @@ if (typeof PULSE_DATA === "undefined" || typeof PULSE_META === "undefined") {
       '</div>'+
       '<div class="dsection"><div class="dh">主題與相關性</div>'+
       '<div style="margin-bottom:10px">'+a.topics.map(t=>'<span class="dtag">'+esc(t)+'</span>').join('')+'</div>'+
-      '<div class="drow"><div class="dk">臨床相關</div><div class="dv">'+relBarBig(a.rel_clinical,'c')+'</div></div>'+
-      '<div class="drow"><div class="dk">教育相關</div><div class="dv">'+relBarBig(a.rel_education,'e')+'</div></div>'+
+      '<div class="drow"><div class="dk">'+REL(a)[0]+'相關</div><div class="dv">'+relBarBig(a.rel_clinical,'c',a)+'</div></div>'+
+      '<div class="drow"><div class="dk">'+REL(a)[1]+'相關</div><div class="dv">'+relBarBig(a.rel_education,'e',a)+'</div></div>'+
       '</div>'+
       '<div class="dsection"><div class="dh">族群</div>'+
       row('樣本數',a.sample_size!=null?'n = '+a.sample_size:'未判定',true)+
@@ -549,7 +613,7 @@ if (typeof PULSE_DATA === "undefined" || typeof PULSE_META === "undefined") {
   }
   function row(k,v,mono){return '<div class="drow"><div class="dk">'+k+'</div><div class="dv'+(mono?' mono':'')+'">'+esc(isUnknown(v)?'未判定':v)+'</div></div>';}
   function qdotsInline(n){return qdots(n)+' <button class="score-help-text">評分說明</button>';}
-  function relBarBig(n,cls){return relBar(n,cls);}
+  function relBarBig(n,cls,a){return relBar(n,cls,a);}
   function closeDetail(){$('#detail').close();}
   $('#detail').addEventListener('close',()=>document.querySelectorAll('.card.selected').forEach(c=>c.classList.remove('selected')));
   $('#overlay').onclick=closeDetail;
