@@ -141,6 +141,10 @@ dialog{color:var(--ink);background:var(--panel);border:1px solid var(--line);fon
   .card{padding:16px}
 }
 
+/* ── 主選單（2026-12-27）── */
+.site-nav{display:flex;gap:24px;margin-right:auto;margin-left:16px}.site-nav a{font-size:16px;font-weight:700;color:var(--ink2);text-decoration:none;padding:8px 0;border-bottom:3px solid var(--clear);white-space:nowrap}
+.site-nav a[aria-current]{color:var(--signal-dim);border-color:var(--signal)}
+@media(max-width:820px){header{flex-wrap:wrap}.site-nav{order:3;margin:0}.stamp-m{order:4}.site-nav a{padding:4px 0;font-size:15px}}
 /* ── 動畫與載入（2026-10-09）── */
 .loading-box{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 0 22px;color:var(--ink2);font-size:15px}
 .loading-ecg{width:120px;height:32px}
@@ -173,6 +177,7 @@ dialog{color:var(--ink);background:var(--panel);border:1px solid var(--line);fon
 <body class="is-loading">
 <header>
   <div class="brand"><span class="logo">PULSE</span><svg class="pulse-line" viewBox="0 0 44 24" aria-hidden="true"><polyline pathLength="100" points="0,12 12,12 17,5 23,20 29,8 33,12 44,12" fill="none" stroke="var(--signal)" stroke-width="2"/></svg><span class="brand-name">院前實證知識庫</span></div>
+  <nav class="site-nav" aria-label="主選單"><a href="index.html" aria-current="page">查文獻</a><a id="nav-stats" href="stats.html">趨勢與統計</a></nav>
   <button type="button" class="stamp-m" id="stamp-m" aria-label="資料說明"><b id="stamp-m-total">—</b> 篇 · 更新 <span id="stamp-m-date">—</span> <span class="info">ⓘ</span></button>
   <div class="stamp">資料來源：PubMed、CINAHL · 涵蓋 <b id="stamp-range">—</b><br>資料更新 <b id="stamp-date">—</b> · AI 依摘要初步分析 · 共 <b id="stamp-total">—</b> 篇文獻</div>
 </header>
@@ -378,7 +383,7 @@ const REL_UI = DOMAIN === "fire" ? ["實務", "訓練"] : DOMAIN === "all" ? ["�
 })();
 (function(){
   const $ = s => document.querySelector(s);
-  const state = { q:'', topics:new Set(), designs:new Set(),
+  const state = { q:'', topics:new Set(), designs:new Set(), nation:'',
     quality:0, clin:0, edu:0, review:0, sort:'quality', language:'zh', includeUnknown:false };
   document.getElementById('stamp-date').textContent = D_META.generated;
   const COVER_START = D_META.coverage_start || '2025/01';  // 2026-11-06：由 report.py 依資料最早上架月份產生，不再寫死
@@ -461,6 +466,7 @@ const REL_UI = DOMAIN === "fire" ? ["實務", "訓練"] : DOMAIN === "all" ? ["�
     for(const [key,label] of [['quality','品質'],['clin',REL_UI[0]],['edu',REL_UI[1]]])if(state[key])items.push([label+' ≥ '+state[key],()=>state[key]=0]);
     $('#include-unknown').checked=state.includeUnknown;
     if(state.includeUnknown)items.push(['包含未判定',()=>state.includeUnknown=false]);
+    if(state.nation)items.push(['國家：'+state.nation,()=>state.nation='']);
     if(state.review)items.push(['僅待複核',()=>state.review=0]);
     const box=$('#selected-filters');box.replaceChildren();
     items.forEach(([label,remove])=>{const b=document.createElement('button');b.type='button';b.textContent=label+' ×';b.setAttribute('aria-label','移除 '+label);b.onclick=()=>{remove();render();$('#q').focus();};box.appendChild(b);});
@@ -484,7 +490,7 @@ const REL_UI = DOMAIN === "fire" ? ["實務", "訓練"] : DOMAIN === "all" ? ["�
   $('#q').oninput=e=>{state.q=e.target.value.trim().toLowerCase();render();};
   $('#sort').onchange=e=>{state.sort=e.target.value;render();};
   $('#reset').onclick=()=>{
-    state.q='';state.topics.clear();state.designs.clear();
+    state.q='';state.nation='';state.topics.clear();state.designs.clear();
     state.quality=0;state.clin=0;state.edu=0;state.review=0;state.includeUnknown=false;
     $('#q').value='';
     document.querySelectorAll('.chip.on').forEach(c=>c.classList.remove('on'));
@@ -503,6 +509,7 @@ const REL_UI = DOMAIN === "fire" ? ["實務", "訓練"] : DOMAIN === "all" ? ["�
     if(state.quality && !(state.includeUnknown && isUnknown(a.quality)) && (a.quality||0) < state.quality) return false;
     if(state.clin && !(state.includeUnknown && isUnknown(a.rel_clinical)) && (a.rel_clinical||0) < state.clin) return false;
     if(state.edu && !(state.includeUnknown && isUnknown(a.rel_education)) && (a.rel_education||0) < state.edu) return false;
+    if(state.nation && !(a.nations||[]).includes(state.nation)) return false;
     if(state.review && !a.review) return false;
     return true;
   }
@@ -640,7 +647,15 @@ const REL_UI = DOMAIN === "fire" ? ["實務", "訓練"] : DOMAIN === "all" ? ["�
   });
   matchMedia('(min-width:821px)').addEventListener('change',e=>{if(e.matches&&$('#filters').classList.contains('mobile-open'))setFilters(false);});
 
+  // 從「趨勢與統計」點進來：依網址帶入條件（2026-12-27）。套用後清掉網址參數，重新整理就回到一般狀態。
+  const P=new URLSearchParams(location.search);
+  if(P.get('topic')&&topicCount[P.get('topic')]){state.topics.add(P.get('topic'));if(!topicsExpanded)$('#topics-more').click();}
+  (P.get('design')||'').split(',').forEach(d=>{if(designCount[d])state.designs.add(d);});
+  state.nation=P.get('nation')||'';
+  document.getElementById('nav-stats').href='stats.html#'+(DOMAIN==='fire'?'fire':'ems');
   render();
+  if(P.get('pmid'))openDetail(P.get('pmid'));
+  if(location.search)try{history.replaceState(null,'',location.pathname+location.hash);}catch(e){}
 })();
 </script>
 <script>
