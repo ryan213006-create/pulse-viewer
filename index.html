@@ -3,10 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PULSE 院前實證知識庫</title>
+<title>實證閱讀室｜PULSE 院前實證知識庫</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="PULSE">
 <meta name="application-name" content="PULSE">
@@ -173,7 +174,40 @@ dialog{color:var(--ink);background:var(--panel);border:1px solid var(--line);fon
   #filters.mobile-open{align-self:stretch;top:10dvh;border-radius:16px 16px 0 0;box-shadow:0 0 0 100vmax var(--scrim)}
 }
 </style>
-</head>
+<style>:root{--ink:#102849;--ink2:#415875;--ink3:#4d6381;--signal:#174fc9;--signal-dim:#123fa5;--line:#dce5f2;--bg:#f1f5fb;--selected:#e9f1ff;--control-line:#afc2df;--score-quality:#1447bd;--score-clin:#234880;--score-edu:#4b478e}
+body{font-family:"Microsoft JhengHei",Arial,sans-serif}
+header{padding:12px max(4%,calc((100% - 1230px)/2));gap:14px}.stamp{font-size:13px}.wrap{padding:22px 24px 52px;max-width:1278px;gap:22px;grid-template-columns:266px minmax(0,1fr)}
+#filters{background:white;border:1px solid var(--line);border-radius:17px;padding:18px}.filter-heading{margin-bottom:14px}.filter-heading h2{font-size:19px}.chips{gap:5px}.chip{width:100%;justify-content:space-between;min-height:44px;padding:7px 10px;border-color:transparent;background:#f4f7fc;border-radius:9px;font-weight:700;font-size:14px}.chip .n{margin-left:auto;color:var(--ink2);font:14px Arial}.chip.on{background:#e8f0ff}.seg button,.toolbar select,.search{border-radius:10px;min-height:44px}.seg button.on{background:#154dc8;color:white;box-shadow:none}
+.search-area{position:relative;margin:0 0 14px;padding:22px 24px 24px;background:linear-gradient(115deg,#091f4b,#123d97 66%,#1657cb);border-radius:19px;isolation:isolate}.wave{position:absolute;inset:0 0 auto auto;width:60%;height:90%;opacity:.23;pointer-events:none;z-index:-1}.section-heading{margin:0 0 17px;color:white}.section-heading h1{font-size:26px;letter-spacing:1px}.section-heading>p{display:none}.domain-seg{position:absolute;top:15px;right:22px;max-width:385px;width:48%;gap:2px;background:#081b467a;border-radius:12px;padding:3px;margin:0}.domain-seg button{color:white;background:transparent;border:0;font-weight:700;white-space:nowrap}.domain-seg button.on{color:#0b3b9e;background:white}.domain-seg .n{display:none}.search-area .flabel{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}.search-row{display:flex;gap:8px;position:relative}.search-row:before{content:'';width:13px;height:13px;border:2px solid #395a8d;border-radius:50%;position:absolute;left:16px;top:calc(50% - 10px);pointer-events:none}.search-row:after{content:'';background:#395a8d;width:9px;height:2px;transform:rotate(45deg);position:absolute;left:29px;top:calc(50% + 6px);pointer-events:none}#q{padding-left:45px;min-width:0;border:0;background:white}#q:focus-visible{outline:3px solid #a9d4ff}
+.toolbar{margin:8px 0 4px;gap:10px}.toolbar select{border:1px solid #c7d6ee;font-size:14px}.count b{color:#1649bd}.unknown-count{font-size:13px;margin:0 0 12px}.card{padding:19px 22px 12px;border-radius:16px;margin-bottom:12px;box-shadow:0 3px 9px #16336904}.ctitle{font-size:20px;line-height:1.5}.read-title{color:inherit;text-align:left;font:inherit;background:none;padding:0;border:0;cursor:pointer}.read-title:hover{color:var(--signal)}.ctitle-zh{font-size:14px;line-height:1.5;color:var(--ink2);margin-top:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.cmeta{gap:5px;align-items:center;margin:0 0 9px}.tag{border:0;border-radius:6px;font-size:13px;background:#edf2f9;color:#314967;padding:3px 8px}.tag.design{color:#113fa8;background:#e2edff;font-weight:bold}.cjournal{font-size:14px;margin:8px 0 0;color:#476080}.card-bottom{margin-top:12px;padding-top:9px;flex-direction:row;justify-content:space-between;align-items:center;gap:10px}.crel{gap:8px 12px;font-size:14px}.score{font-size:14px;gap:5px}.score:before{width:8px;height:8px}.card-actions{gap:14px;flex-shrink:0}.view-analysis,#filter-close,#more-papers{color:white;background:#164ecb;border:0;border-radius:10px;font-size:15px;font-weight:bold;padding:10px 15px;min-height:44px}.view-analysis:hover,#more-papers:hover{background:#103c9d;color:white}.score-help-text,.pubmed{font-size:14px;min-height:44px;display:inline-flex;align-items:center}.score-help-text{text-decoration:none}.quality-note{font-size:13px;color:var(--ink2);margin:6px 0 12px}.detail{width:min(685px,100%);background:#f4f7fc}.dtitle{font-size:22px}.dtitle-zh{font-size:15px}.dsection{padding:17px;background:white;border:1px solid var(--line);border-radius:15px;margin:0 0 12px}.dh{color:#113e9e}.dclose{height:44px;width:44px;z-index:3;border-radius:50%;background:white}.dsection.results{background:#eaf1ff;border-color:#cadcfb}.dsection .dv,.dquote,.dtitle{overflow-wrap:anywhere}.djournal{margin-bottom:12px}.dfind li{margin-bottom:7px}.dsection.results .dh{color:#0e3ea8}.sample{white-space:nowrap}#more-papers{display:block;margin:18px auto}.card .score-help-text{padding:0}.card-actions .pubmed{white-space:nowrap}.card.selected{border-color:#1657cb}
+@media(max-width:1100px){.card-bottom{flex-direction:column;align-items:stretch;gap:0}.domain-seg{width:54%;right:14px}.domain-seg button{font-size:14px;padding:6px}.wrap{grid-template-columns:222px minmax(0,1fr);padding:16px;gap:14px}.section-heading h1{font-size:22px}.search-area{padding:22px 15px 15px}.toolbar{flex-wrap:wrap}.count{width:auto}}
+@media(max-width:820px){header{padding:8px 14px;gap:6px 14px}.wrap{padding:8px 12px}.search-area{padding:10px;margin:0 0 10px;top:0;border-radius:16px;position:sticky}.domain-seg{position:static;max-width:none;width:100%;margin:0 0 8px;background:#07215880;padding:2px}.section-heading{display:none}.domain-seg button{min-height:44px}.search-row{gap:6px}#q{font-size:15px;padding:9px 6px 9px 38px}.search-row:before{left:11px}.search-row:after{left:24px}#filter-toggle{padding:8px 9px;border:1px solid #7b9dda;background:#113c91;color:white;border-radius:10px;min-height:44px}#filters.mobile-open{padding:14px;border:0}.filter-heading{top:-14px}.toolbar{gap:5px;flex-wrap:nowrap;justify-content:space-between;margin:8px 0}.count{width:auto;white-space:nowrap;font-size:13px;margin:0}.count b{font-size:19px}.toolbar select{min-height:44px;font-size:13px;padding:4px}.card{padding:14px 14px 8px}.ctitle{font-size:18px}.card .ctitle-zh{display:none}.cmeta{margin-bottom:7px;gap:4px}.tag{font-size:12px;padding:3px 6px}.cjournal{font-size:13px;line-height:1.5}.crel{gap:5px 9px;font-size:13px}.card .score{font-size:13px}.card-bottom{margin-top:9px;padding-top:8px}.card-actions{gap:14px;justify-content:flex-end;margin-top:3px}.card-actions .score-help-text{margin-right:auto}.view-analysis{padding:7px 12px;font-size:14px}.detail{padding:16px 14px 36px}.dtitle{font-size:19px}.dsection{padding:14px}.dk{width:62px}.dv{min-width:0}.stamp-m{margin-left:auto}.quality-note{font-size:12px;margin:3px 0 10px}.site-nav a{display:flex;align-items:center;min-height:44px}.site-nav{gap:18px}}
+@media(max-width:360px){.toolbar{flex-wrap:wrap}.card-actions{flex-wrap:wrap;gap:6px}.stamp-m{margin:0}}
+.count{font-variant-numeric:tabular-nums}@media(max-width:820px){.count{font-size:0}.count b:after{content:" 篇";font-size:13px}.count b{font-size:17px}.toolbar .sortsel{min-width:0}.toolbar .sortsel select{max-width:140px}}
+</style><style>:root{--bg:#f4f7fc;--line:#dce5f1;--signal:#164dc6}
+[hidden]{display:none!important}body{padding-bottom:110px}header{border:0}.sky{background:linear-gradient(107deg,#071e48 0%,#10367e 53%,#1c54c1);position:relative}.search-area{max-width:1278px;margin:auto;border:0;background:none;border-radius:0;padding:26px 24px 28px;display:grid;grid-template-columns:288px 1fr;align-items:center;gap:16px 0}.wave{width:410px;right:0;height:125px;opacity:.35;top:0}.section-heading{margin:0;grid-column:1;grid-row:1/3;display:flex;flex-direction:column-reverse}.section-heading>p{display:block;color:#a9ceff;font:700 11px/1.5 Arial;letter-spacing:2px;margin:0 0 6px;text-transform:uppercase}.section-heading h1{font-size:27px;letter-spacing:1.2px}.search-area .fgroup{grid-column:2}.domain-seg{position:static;grid-column:2;width:max-content;max-width:none;display:flex;margin:0;background:none;padding:0;gap:4px}.domain-seg button{border-radius:24px;padding:4px 20px;min-width:86px;flex:none;background:#ffffff12;min-height:40px}.domain-seg button:hover:not(.on){background:#ffffff28}.domain-seg .n{display:inline;color:inherit;margin-left:4px}#q{border-radius:13px;min-height:54px}.wrap{padding-top:20px;gap:22px}.chip{background:none;border:0}.chip .n{background:#ebf0fa;color:#35517c;padding:3px 7px;border-radius:7px;font-weight:600}.chip:hover,.chip.on{background:#e3edff}.filter-heading{padding-bottom:12px;border-bottom:1px solid var(--line)}.desk,.fast,.tools2,.tools2 button,.desk button,#dock,.compHead{display:flex;align-items:center}.desk{gap:22px;border-bottom:1px solid #cdd9ea;margin-bottom:14px}.desk button,.fast button,.tools2 button,#exitCompare,#dock button,.peek summary{font:700 15px "Microsoft JhengHei",sans-serif;min-height:44px;background:none;border:0;color:#355072;gap:6px;cursor:pointer}.desk button{padding:4px 0 10px;border-bottom:3px solid transparent;font-size:17px}.desk button[aria-pressed=true]{border-color:#164fcf;color:#164fcf}.desk #density{margin-left:auto;font-size:14px}.desk #saved b{font:bold 13px Arial;color:#1746a3;background:#e1eafc;border-radius:8px;padding:3px 7px}.fast{gap:8px;flex-wrap:wrap}.fast b{font-size:14px;margin-right:5px}.fast button{border-radius:22px;min-height:40px;font-size:14px;padding:0 15px;background:white;border:1px solid #d1deef}.fast button[aria-pressed=true]{background:#133e99;color:white}.fast button[aria-pressed=true]:before{content:'✓ '}.selected-filters{margin:10px 0 6px}.toolbar{margin:12px 0 0}.unknown-count{margin:3px 0}.quality-note{margin:0 0 8px;font-size:13px}.quality-note button{font-size:13px;min-height:36px}.count b{font:bold 24px Arial}.card{padding:18px 22px 12px;box-shadow:0 3px 11px #07235904;border-radius:17px}.card:hover{border-color:#a6c2f9;box-shadow:0 5px 20px #0d388b0a}.tag.design{background:#e4edff;color:#0d419f}.ctitle{font-size:20px}.crel{gap:9px 14px}.card-bottom{position:relative;margin-top:0;border-top:0;padding-top:0;gap:4px;align-items:stretch;flex-direction:column}.card-actions{border-top:1px solid #e3eaf5;padding-top:8px;margin-top:8px}.tools2{gap:10px;margin-right:auto}.tools2 button{padding:0 9px;border-radius:8px;font-size:14px}.tools2 button:hover,.tools2 button[aria-pressed=true]{background:#e9f1ff;color:#1547b5}.tools2 button[data-save][aria-pressed=true] svg{fill:#1547b5}.tools2 button:first-child{order:1}.peek{margin:8px 0 4px}.peek summary{color:#184fba;font-size:14px;display:flex;align-items:center;gap:7px;width:max-content}.peek summary:before{content:'＋';font:bold 17px Arial}.peek[open] summary:before{content:'−'}.peek[open]{padding:0 14px 12px;background:#eef4ff;border-radius:12px}.peek p{margin:0 0 6px;font-size:15px}.peek strong{margin-right:10px;color:#133e99}.peek small,#savedNote{color:#455e7e;font-size:13px}#savedNote{margin-bottom:10px}.card .ctitle-zh.hit{display:block;overflow:visible}mark{background:#ffe196;color:#493118;padding:0 1px;border-radius:3px}.compact .card .ctitle-zh:not(.hit),.compact .card .cmeta .topic,.compact .peek{display:none}.compact .card{padding:10px 18px 6px;margin-bottom:6px}.compact .card .ctitle{font-size:17px}.compact .cjournal,.compact .cmeta{margin:2px 0}.compact .card-bottom{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap}.compact .card-actions{border:0;padding:0;margin:0}
+#dock,#flash{position:fixed;bottom:58px;left:50%;transform:translateX(-50%);background:#0b2659;color:white;border-radius:16px;z-index:38;box-shadow:0 6px 24px #081e4b36;width:max-content;max-width:96vw;padding:8px 12px 8px 18px;gap:12px}#dock button{color:white;padding:0 12px;border-radius:10px}#dock #openCompare{color:#1545a9;background:white}#openCompare:disabled{opacity:.6}#flash{bottom:132px;padding:12px 18px;z-index:90;font-size:14px}#compare{background:#f3f6fd;width:min(940px,96vw);max-width:100%;max-height:90dvh;overflow:auto;margin:auto;padding:0 22px 24px;border:0;border-radius:20px;color:var(--ink)}#compare::backdrop{background:#04183991}.compHead{position:sticky;top:0;background:#f3f6fd;justify-content:space-between;padding:12px 0}.compHead h2{font-size:23px}#exitCompare{width:44px;border-radius:50%;background:white}#compare>p{margin-bottom:14px;color:#425675;font-size:14px}#compBody section{background:white;border:1px solid #dce7fb;border-radius:14px;margin:8px 0;padding:14px}#compBody h3{color:#1646ac;font-size:15px;margin-bottom:8px}#compBody section div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}#compBody p{white-space:pre-line;line-height:1.6;overflow-wrap:anywhere}#compBody p b{font:700 13px Arial;display:inline-block;padding:4px 7px;border-radius:6px;color:#1246b0;background:#e4edff;margin-right:7px}#compBody p+p b{color:#5836a9;background:#eee9ff}.detail .tools2{margin-bottom:10px}.detail .dpmid{margin-bottom:4px}
+@media(min-width:1101px){.peek:not([open]){float:right;margin:0;position:relative;z-index:1}.card-bottom:has(+*){clear:both}.card:has(.peek:not([open])) .crel{padding-right:125px;min-height:44px}.card:has(.peek:not([open])) .peek{position:absolute;bottom:72px;right:22px}.card{position:relative}.card .crel{min-height:36px}.card-actions{margin-top:0}.card .cjournal{margin:6px 0 3px}.card .ctitle-zh{margin-top:4px}.card .cmeta{margin-bottom:5px}}
+@media(max-width:1100px){.search-area{grid-template-columns:255px 1fr;padding:18px}.section-heading h1{font-size:22px}.wrap{gap:14px}.card .crel{gap:7px 12px}.card-actions{gap:9px}}
+@media(max-width:820px){.sky{position:sticky;top:0;z-index:30}.search-area{display:block;padding:8px 14px 12px;position:relative}.section-heading{display:none}.wave{width:55%;opacity:.2}.domain-seg{width:100%;margin-bottom:8px;gap:4px}.domain-seg button{flex:1;min-width:0;padding:4px 6px;font-size:14px;min-height:44px}.domain-seg .n{display:none}#q{min-height:46px}.wrap{padding:10px 12px 12px}.desk{gap:17px;margin-bottom:9px}.desk button{font-size:15px;padding-bottom:5px;gap:4px}.desk #density{font-size:13px}.desk button svg{width:16px}.fast{gap:6px}.fast button{min-height:44px;font-size:13px;padding:0 12px}.fast b{display:none}.toolbar{margin:8px 0 0}.count b{font-size:17px}.quality-note{font-size:12px;margin:3px 0 8px}.quality-note button{font-size:12px;min-height:26px;padding:2px 0}.card{padding:13px 14px 8px}.card .ctitle{font-size:18px}.card .peek{margin:0}.crel{gap:6px 9px}.score{font-size:13px}.tools2{gap:3px}.tools2 button{font-size:13px;padding:0 5px;gap:4px}.tools2 svg{width:16px}.card-actions{gap:7px;margin:4px 0 0;padding-top:5px}.card-actions .pubmed{font-size:13px}.view-analysis{padding:6px 9px;font-size:13px}.compact .card-bottom{flex-direction:column;align-items:stretch}.compact .card{padding:9px 12px 5px}.compact .card-actions{margin-top:4px}.compact .card .ctitle{font-size:16px}#dock{bottom:12px;font-size:14px;padding:6px 8px 6px 13px;gap:4px}#dock button{font-size:14px}#flash{bottom:86px}#compare{width:100%;padding:0 12px 18px}#compBody section div{grid-template-columns:1fr;gap:10px}#compBody p+p{border-top:1px solid #e8effb;padding-top:10px}#filters.mobile-open{z-index:55}.card .ctitle-zh.hit{font-size:13px}.site-nav{gap:15px}.stamp-m{font-size:12px}.search-area.stuck{box-shadow:none}}
+@media(max-width:365px){.card-actions{flex-wrap:wrap}.desk{gap:8px}.desk #density svg{display:none}.tools2 button{padding:0 3px}.card-actions .pubmed{font-size:12px}}
+
+.compHead{flex-wrap:wrap;border-bottom:1px solid #cbdaf1;margin-bottom:9px;z-index:2}#paperNames{width:100%;display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:5px}#paperNames span{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#paperNames b{color:#1649b1}#paperNames span+span b{color:#5836a9}.fast button{min-height:44px}.card .ctitle-zh.hit{display:block}.read-title{min-height:32px}.quality-note button{min-height:36px}
+@media(max-width:820px){#paperNames{grid-template-columns:1fr;gap:4px}.compHead{padding:6px 0 10px}.compHead h2{font-size:20px}.quality-note button{min-height:30px}.sky{scroll-margin-bottom:10px}.score-help-text{padding:0}.compact .read-title{min-height:36px}}
+@media(prefers-reduced-motion:no-preference){#compare[open]{animation:rise .2s ease-out}@keyframes rise{from{transform:translateY(10px);opacity:0}}}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{transition:none!important;animation:none!important}}
+</style><style>#backupPanel,#backupReview{padding:20px;background:white;border:1px solid #cadcf8;border-radius:16px;color:var(--ink);box-shadow:0 3px 14px #0d388b06}
+#backupPanel{margin:0 0 12px;background:linear-gradient(120deg,#fff,#ecf3ff)}
+#backupPanel h2,#backupReview h2{font-size:19px;line-height:1.4;margin:0 0 4px}
+.backupTop,.backupActions,.backupActions button{display:flex;align-items:center;gap:10px}.backupTop{justify-content:space-between;flex-wrap:wrap;padding-bottom:14px;margin-bottom:12px;border-bottom:1px solid #d4e1f5}
+#backupPanel p,#backupReview p,.backupTop span{color:#3c567a;line-height:1.65;font-size:14px;margin:0}#backupPanel #saveWarning{font-weight:700;color:#183f88;margin-bottom:4px}
+.backupActions button{justify-content:center;background:white;min-height:44px;font:700 15px "Microsoft JhengHei",sans-serif;border-radius:10px;padding:9px 16px;border:1px solid #9bb8ea;color:#1449bc;cursor:pointer;gap:6px}
+.backupActions svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#backupIn,#confirmBackup{background:#164cc5;border-color:#164cc5;color:white}.backupActions button:hover:not(:disabled){box-shadow:0 3px 10px #17489f26;filter:brightness(.95)}.backupActions button:disabled{cursor:default;opacity:.6}
+#backupMsg:not(:empty){font-size:14px;margin-top:10px;padding:10px 12px;background:#e0ecff;color:#113a88;border-radius:8px}
+#backupReview{width:min(470px,94vw);margin:auto;max-height:90dvh;overflow:auto}#backupReview::backdrop{background:#071d47a6}#backupName{overflow-wrap:anywhere}.backupNumbers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}.backupNumbers div{border-radius:10px;background:#f1f5fc;padding:12px 0;text-align:center;font-size:14px}.backupNumbers div:first-child{background:#e2edff;color:#123d9d}.backupNumbers b{display:block;font:700 26px Arial;margin-bottom:6px}#backupReview .backupActions{margin-top:18px;justify-content:flex-end}
+@media(max-width:820px){#backupPanel,#backupReview{padding:15px}.backupActions{width:100%;gap:6px}.backupActions button{padding:8px;flex:1;font-size:14px}#confirmBackup{flex:2}#backupPanel p,.backupTop span{font-size:13px}}
+</style></head>
 <body class="is-loading">
 <header>
   <div class="brand"><span class="logo">PULSE</span><svg class="pulse-line" viewBox="0 0 44 24" aria-hidden="true"><polyline pathLength="100" points="0,12 12,12 17,5 23,20 29,8 33,12 44,12" fill="none" stroke="var(--signal)" stroke-width="2"/></svg><span class="brand-name">院前實證知識庫</span></div>
@@ -182,7 +216,14 @@ dialog{color:var(--ink);background:var(--panel);border:1px solid var(--line);fon
   <div class="stamp">資料來源：PubMed、CINAHL · 涵蓋 <b id="stamp-range">—</b><br>資料更新 <b id="stamp-date">—</b> · AI 依摘要初步分析 · 共 <b id="stamp-total">—</b> 篇文獻</div>
 </header>
 
-<div class="wrap">
+<div class="sky"><section class="search-area" aria-label="搜尋文獻"><svg aria-hidden="true" class="wave" viewBox="0 0 530 120"><path fill="none" stroke="#9beaff" stroke-width="2" d="M0 55H64Q76 55 83 46T100 46T119 55H147L157 67 167 12 182 95 194 55H222Q232 55 246 38T277 40T306 55H342Q355 55 360 45T377 48T399 55H423L432 65 444 12 457 95 474 55H530"/></svg><div class="seg domain-seg" role="group" aria-label="文獻領域" id="f-domain" hidden><button type="button" data-v="all">全部</button><button type="button" data-v="ems">院前救護</button><button type="button" data-v="fire">消防</button></div><div class="section-heading"><div><h1>探索院前實證</h1></div><p>PubMed　/　CINAHL</p></div>
+    <div class="fgroup">
+      <label class="flabel" for="q">關鍵字（標題）</label>
+      <div class="search-row"><input class="search" type="search" id="q" placeholder="輸入中英文標題關鍵字" autocomplete="off">
+      <button class="mobile-only" id="filter-toggle" aria-expanded="false" aria-controls="filters">篩選條件（0）</button></div>
+    </div>
+    </section>
+    </div><div class="wrap">
   <aside id="filters" aria-label="篩選文獻">
     <div class="filter-heading"><h2>篩選條件</h2><button id="filter-close" class="mobile-only" type="button">完成</button></div>
     <div class="fgroup">
@@ -235,14 +276,13 @@ dialog{color:var(--ink);background:var(--panel);border:1px solid var(--line);fon
   </aside>
 
   <main id="main">
-    <section class="search-area" aria-label="搜尋文獻"><div class="seg domain-seg" role="group" aria-label="文獻領域" id="f-domain" hidden><button type="button" data-v="all">全部</button><button type="button" data-v="ems">院前救護</button><button type="button" data-v="fire">消防</button></div><div class="section-heading"><div><h1>探索院前實證</h1></div><p>從文獻出發，讓專業判讀更有依據。</p></div>
-    <div class="fgroup">
-      <label class="flabel" for="q">關鍵字（標題）</label>
-      <div class="search-row"><input class="search" id="q" placeholder="中英文關鍵字皆可…" autocomplete="off">
-      <button class="mobile-only" id="filter-toggle" aria-expanded="false" aria-controls="filters">篩選條件（0）</button></div>
-    </div>
-    </section>
-    <div id="selected-filters" class="selected-filters" aria-label="已選條件"></div>
+    <div class="desk"><button id="browse">搜尋結果</button><button id="saved"></button><button id="density"></button></div><section id="backupPanel" hidden aria-label="收藏備份">
+<div class="backupTop"><div><h2>收藏備份</h2><span>全部領域共 <b id="backupCount">0</b> 篇，匯出不受篩選影響</span></div>
+<div class="backupActions"><button id="backupOut"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>匯出收藏</button><button id="backupIn"><svg viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 16v5h16v-5"/></svg>匯入收藏</button></div></div>
+<input hidden type="file" id="backupFile" accept=".json,application/json">
+<p id="saveWarning"></p><p>換裝置時，請帶著匯出的 JSON 檔，在新裝置選「匯入收藏」。備份只含文獻識別碼、版本及匯出時間。</p>
+<div id="backupMsg" role="status"></div></section><p id="savedNote" hidden></p>
+<div class="fast"><b>快速篩選</b><button data-fast="quality">品質 ≥ 4</button><button data-fast="rct">RCT</button><button data-fast="review">系統性回顧</button></div><div id="selected-filters" class="selected-filters" aria-label="已選條件"></div>
     <div class="toolbar">
       <label class="language">標題語言 <select id="language"><option value="zh">中文優先</option><option value="en">英文優先</option></select></label>
       <div class="count"><b id="cnt" aria-live="polite">0</b> / <span id="cnt-total">0</span> 篇符合</div>
@@ -258,11 +298,15 @@ dialog{color:var(--ink);background:var(--panel);border:1px solid var(--line);fon
       </div>
     </div>
     <p id="unknown-count" class="unknown-count" aria-live="polite"></p>
-    <div id="list"><div class="loading-box" aria-live="polite"><svg class="loading-ecg" viewBox="0 0 120 32" aria-hidden="true"><polyline pathLength="100" points="0,16 30,16 38,16 44,6 52,28 60,10 66,16 120,16" fill="none" stroke="var(--signal)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><p>正在載入文獻資料…</p></div><div class="card skel" aria-hidden="true"><i class="sk w90"></i><i class="sk w70"></i><i class="sk w40"></i><i class="sk w60 mt"></i></div><div class="card skel" aria-hidden="true"><i class="sk w90"></i><i class="sk w70"></i><i class="sk w40"></i><i class="sk w60 mt"></i></div><div class="card skel" aria-hidden="true"><i class="sk w90"></i><i class="sk w70"></i><i class="sk w40"></i><i class="sk w60 mt"></i></div></div>
+    <div class="quality-note">AI 依摘要初評，請以原文為準。非臨床決策依據。 <button class="score-help-text">評分說明</button></div><div id="list"><div class="loading-box" aria-live="polite"><svg class="loading-ecg" viewBox="0 0 120 32" aria-hidden="true"><polyline pathLength="100" points="0,16 30,16 38,16 44,6 52,28 60,10 66,16 120,16" fill="none" stroke="var(--signal)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><p>正在載入文獻資料…</p></div><div class="card skel" aria-hidden="true"><i class="sk w90"></i><i class="sk w70"></i><i class="sk w40"></i><i class="sk w60 mt"></i></div><div class="card skel" aria-hidden="true"><i class="sk w90"></i><i class="sk w70"></i><i class="sk w40"></i><i class="sk w60 mt"></i></div><div class="card skel" aria-hidden="true"><i class="sk w90"></i><i class="sk w70"></i><i class="sk w40"></i><i class="sk w60 mt"></i></div></div>
     <div class="footnote" id="foot"></div>
   </main>
 </div>
 
+<div id="flash" role="status" hidden></div>
+<div id="dock" hidden><span id="dockText"></span><button id="clearCompare">清空</button><button id="openCompare">比較文獻</button></div>
+<dialog id="backupReview" aria-labelledby="backupTitle"><h2 id="backupTitle">確認匯入收藏</h2><p id="backupName"></p><div class="backupNumbers"><div><b id="newCount"></b>可新增</div><div><b id="dupCount"></b>重複</div><div><b id="missingCount"></b>找不到</div></div><p id="reviewNote"></p><div class="backupActions"><button id="cancelBackup" autofocus>取消</button><button id="confirmBackup"></button></div></dialog>
+<dialog id="compare" aria-labelledby="compTitle"><div class="compHead"><h2 id="compTitle">文獻比較</h2><button id="exitCompare" aria-label="關閉比較">✕</button></div><p>AI 僅依摘要整理。兩篇研究的族群與方法可能不同，請查閱原文，不作為臨床決策依據。</p><div id="compBody"></div></dialog>
 <footer class="site-footer"><span>製作：柯廷儒<span class="footer-org"><span class="sep"> · </span>新北市消防局 Paramedic</span></span><button id="about-btn" type="button">關於 PULSE</button></footer>
 <dialog id="about" class="guide" aria-labelledby="about-title"><button id="about-close" class="guide-close" aria-label="關閉關於 PULSE">×</button><h2 id="about-title">關於 PULSE</h2><p>院前實證知識庫，持續監測與整理院前救護文獻。</p><p>製作：柯廷儒<br>新北市消防局 Paramedic</p><p>資料來源：PubMed、CINAHL（涵蓋 <span class="cover-start">2025/01</span> 起）。AI 依摘要初步分析；中文標題為輔助參考，以原文為準。僅供實證檢索，非臨床決策依據。</p></dialog>
 <!-- 評分說明面板 -->
@@ -335,6 +379,11 @@ const HAS_FIRE = typeof PULSE_FIRE_DATA !== "undefined" && typeof PULSE_FIRE_MET
 let DOMAIN = "ems";
 try { DOMAIN = (location.hash || "").slice(1) || localStorage.getItem("pulse-domain") || "ems"; } catch (e) {}
 if (!HAS_FIRE || !["all", "ems", "fire"].includes(DOMAIN)) DOMAIN = "ems";
+// 同一分頁直接切換網址片段時，重新載入對應的資料與統計導覽。
+window.addEventListener('hashchange', () => {
+  const next = location.hash.slice(1);
+  if (HAS_FIRE && ['all','ems','fire'].includes(next) && next !== DOMAIN) location.reload();
+});
 PULSE_DATA.forEach(a => { a.domain = "ems"; });
 if (HAS_FIRE) PULSE_FIRE_DATA.forEach(a => { a.domain = "fire"; });
 const D_DATA = DOMAIN === "ems" ? PULSE_DATA : DOMAIN === "fire" ? PULSE_FIRE_DATA : (() => {
@@ -363,7 +412,7 @@ const REL_UI = DOMAIN === "fire" ? ["實務", "訓練"] : DOMAIN === "all" ? ["�
       b.onclick = () => {
         if (b.dataset.v === DOMAIN) return;
         try { localStorage.setItem("pulse-domain", b.dataset.v); } catch (e) {}
-        location.hash = b.dataset.v; location.reload();
+        history.replaceState(null,"","#"+b.dataset.v); location.reload();
       };
     });
   }
@@ -389,7 +438,7 @@ const REL_UI = DOMAIN === "fire" ? ["實務", "訓練"] : DOMAIN === "all" ? ["�
   const COVER_START = D_META.coverage_start || '2025/01';  // 2026-11-06：由 report.py 依資料最早上架月份產生，不再寫死
   document.getElementById('stamp-range').textContent = COVER_START + ' ～ ' + String(D_META.generated).replace(/-/g,'/');
   document.querySelectorAll('.cover-start').forEach(el => el.textContent = COVER_START);
-  document.getElementById('stamp-total').textContent = D_META.total;
+  document.getElementById('stamp-total').textContent = D_META.total.toLocaleString('en-US');
   document.getElementById('cnt-total').textContent = D_META.total;
   const topicCount = {};
   D_DATA.forEach(a => a.topics.forEach(t => topicCount[t]=(topicCount[t]||0)+1));
@@ -445,7 +494,7 @@ const REL_UI = DOMAIN === "fire" ? ["實務", "訓練"] : DOMAIN === "all" ? ["�
   function setFilters(open){
     $('#filters').classList.toggle('mobile-open',open);
     $('#filter-toggle').setAttribute('aria-expanded',String(open));
-    $('#main').inert=open;document.querySelector('header').inert=open;document.querySelector('.site-footer').inert=open;
+    $('.sky').inert=open;$('#main').inert=open;$('#dock').inert=open;document.querySelector('header').inert=open;document.querySelector('.site-footer').inert=open;
     document.body.style.overflow=open?'hidden':'';
     if(open){$('#filters').setAttribute('role','dialog');$('#filters').setAttribute('aria-modal','true');}
     else{$('#filters').removeAttribute('role');$('#filters').removeAttribute('aria-modal');}
@@ -471,7 +520,7 @@ const REL_UI = DOMAIN === "fire" ? ["實務", "訓練"] : DOMAIN === "all" ? ["�
     const box=$('#selected-filters');box.replaceChildren();
     items.forEach(([label,remove])=>{const b=document.createElement('button');b.type='button';b.textContent=label+' ×';b.setAttribute('aria-label','移除 '+label);b.onclick=()=>{remove();render();$('#q').focus();};box.appendChild(b);});
     box.hidden=!items.length;
-    $('#filter-toggle').textContent='篩選條件（'+items.length+'）';
+    $('#filter-toggle').textContent=items.length?'篩選 '+items.length:'篩選';
     $('#design-selected').textContent=state.designs.size?'已選 '+state.designs.size:'';
     const n=['quality','clin','edu'].filter(k=>state[k]).length;
     $('#scores-selected').textContent=n?'已選 '+n:'';
@@ -535,31 +584,183 @@ const REL_UI = DOMAIN === "fire" ? ["實務", "訓練"] : DOMAIN === "all" ? ["�
   function qdots(n){return score(n,5,'品質','quality');}
   function relBar(n,cls,a){return score(n,3,REL(a)[cls==='c'?0:1],cls==='c'?'clinical':'education');}
   function esc(s){return (s==null?'':''+s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+const key='pulse-search-studio-bookmarks-v1';
+let saved=new Set(), onlySaved=false, pairs=[], persist=true;
+try{saved=new Set(JSON.parse(localStorage.getItem(key)||'[]'))}catch{persist=false}
+const records=new Map(D_DATA.map(x=>[String(x.pmid),x]));
+const icon=(name)=>'<svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="'+({save:'M5 3h14v18l-7-5-7 5Z',pair:'M3 5h7v14H3z M14 5h7v14h-7z',eye:'M2 12Q12 -2 22 12Q12 26 2 12Z M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',list:'M3 5h18M3 12h18M3 19h18'})[name]+'"/></svg>';
+function hl(s){
+ s=String(s||'');const q=state.q;if(!q)return esc(s);
+ let out='',start=0,i,low=s.toLowerCase();
+ while((i=low.indexOf(q,start))!==-1){out+=esc(s.slice(start,i))+'<mark>'+esc(s.slice(i,i+q.length))+'</mark>';start=i+q.length}
+ return out+esc(s.slice(start))
+}
+function report(t){const toast=$('#flash');toast.textContent=t;toast.hidden=false;clearTimeout(report.timer);report.timer=setTimeout(()=>toast.hidden=true,2400)}
+const catalog=new Set(PULSE_DATA.map(a=>String(a.pmid)));
+if(HAS_FIRE)for(const a of PULSE_FIRE_DATA)catalog.add(String(a.pmid));
+const format='PULSE-bookmarks', picker=$('#backupFile'), preview=$('#backupReview');
+let pending=null;
+function backupNotice(msg){$('#backupMsg').textContent=msg}
+function updateBackup(){
+ $('#backupPanel').hidden=!onlySaved;
+ $('#backupCount').textContent=saved.size.toLocaleString('zh-TW');
+ $('#backupOut').disabled=!saved.size;
+ $('#saveWarning').textContent=persist?'收藏僅儲存於此裝置的瀏覽器，清除網站資料後可能遺失。建議定期匯出備份。':'目前無法永久儲存。請在關閉或重新整理頁面前先匯出收藏。';
+}
+function writeSaved(){
+ try{localStorage.setItem(key,JSON.stringify([...saved]));persist=true}catch{persist=false}
+}
+function refreshSaved(){
+ if(!persist)return;
+ try{
+ const a=JSON.parse(localStorage.getItem(key)||'[]');
+ if(Array.isArray(a))saved=new Set(a.map(String));
+ }catch{persist=false}
+}
+window.addEventListener('storage',event=>{
+ if(event.key!==key&&event.key!==null)return;
+ refreshSaved();if(onlySaved)render();else syncTools();
+ if(preview.open)reviewBackup()
+});
+$('#backupOut').onclick=()=>{
+ refreshSaved();syncTools();
+ if(!saved.size)return backupNotice('還沒有收藏可匯出。');
+ const now=new Date(),stamp=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+ const file={format,version:1,exportedAt:now.toISOString(),ids:[...saved]};
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(file,null,2)],{type:'application/json'}));
+ a.href=url;a.download='PULSE-收藏-'+stamp+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+ backupNotice('已送出 '+file.ids.length+' 篇的下載要求。請確認下載完成，並妥善保管 JSON 檔。')
+};
+$('#backupIn').onclick=()=>{picker.value='';backupNotice('');picker.click()};
+function reviewBackup(){
+ let duplicate=0,missing=0;const unique=new Set(),add=[];
+ for(const id of pending){
+  if(saved.has(id)||unique.has(id))duplicate++;
+  else if(!catalog.has(id))missing++;
+  else add.push(id);
+  unique.add(id)
+ }
+ $('#newCount').textContent=add.length;$('#dupCount').textContent=duplicate;$('#missingCount').textContent=missing;
+ $('#confirmBackup').disabled=!add.length;
+ $('#confirmBackup').textContent=add.length?'確認新增 '+add.length+' 篇':'沒有可新增的收藏';
+ $('#reviewNote').textContent='只新增本機資料庫可找到的文獻。重複及找不到的項目會略過，原有收藏全部保留。'+(persist?'':'目前只能暫存，請在離開前匯出備份。');
+ return add
+}
+picker.onchange=async()=>{
+ const file=picker.files[0];if(!file)return;
+ try{
+ if(file.size>5*1024*1024)throw Error();
+ const obj=JSON.parse((await file.text()).replace(/^\uFEFF/,''));
+ if(obj?.format!==format||obj.version!==1||!Array.isArray(obj.ids)||obj.ids.length>100000||!obj.ids.every(x=>typeof x==='string'&&x.length>0&&x.length<=200&&!/[\u0000-\u001f]/.test(x)))throw Error();
+ pending=obj.ids;refreshSaved();$('#backupName').textContent=file.name;reviewBackup();preview.showModal()
+ }catch{backupNotice('無法讀取這份備份，原有收藏未變更。請選擇由 PULSE 匯出的 JSON 檔（上限 5 MB）。')}
+};
+$('#cancelBackup').onclick=()=>preview.close();
+preview.addEventListener('close',()=>pending=null);
+$('#confirmBackup').onclick=()=>{
+ refreshSaved();const count=Number($('#newCount').textContent),add=reviewBackup();
+ if(count!==add.length||!add.length)return;
+ for(const id of add)saved.add(id);
+ writeSaved();preview.close();render();
+ backupNotice('已新增 '+add.length+' 篇，全部領域共 '+saved.size+' 篇。若未顯示，請切換至「全部」並清除篩選。'+(persist?'':'目前僅暫存，請立即匯出備份。'))
+};
+
+function syncTools(){
+ updateBackup();
+ const n=[...saved].filter(k=>records.has(k)).length;
+ $('#saved').innerHTML=icon('save')+'我的收藏 <b>'+n+'</b>';
+ $('#saved').setAttribute('aria-pressed',onlySaved);
+ $('#browse').setAttribute('aria-pressed',!onlySaved);
+ $('#savedNote').hidden=!onlySaved;
+ $('#savedNote').textContent='下方只顯示目前領域的收藏，搜尋與篩選仍會套用。';
+ $('#dock').hidden=!pairs.length;
+ $('#openCompare').disabled=pairs.length!==2;
+ $('#dockText').textContent=pairs.length===1?'已選 1 篇，再選 1 篇':'已選 2 篇';
+ document.querySelectorAll('[data-save],[data-pair]').forEach(b=>{
+ const save=b.hasAttribute('data-save'),id=save?b.dataset.save:b.dataset.pair,active=save?saved.has(id):pairs.includes(id);
+ b.setAttribute('aria-pressed',active);
+ b.innerHTML=icon(save?'save':'pair')+(save?(active?'已收藏':'收藏'):(active?'已選':'比較'));
+ });
+ for(const b of document.querySelectorAll('[data-fast]')){
+ const k=b.dataset.fast;
+ const yes=k==='quality'?state.quality===4:k==='rct'?state.designs.has('RCT')&&state.designs.size===$rct.length:state.designs.size===1&&state.designs.has('systematic_review_meta');
+ b.setAttribute('aria-pressed',yes);
+ }
+}
+const $rct=['RCT','cluster_RCT'].filter(k=>designCount[k]);
+window.addEventListener('pageshow',e=>{if(e.persisted){refreshSaved();if(onlySaved)render();else syncTools()}});
+$('#browse').onclick=()=>{onlySaved=false;render()};
+$('#saved').onclick=()=>{onlySaved=true;render()};
+$('#density').onclick=()=>{const compact=document.body.classList.toggle('compact');$('#density').innerHTML=icon(compact?'eye':'list')+(compact?'完整卡片':'精簡列表');$('#density').setAttribute('aria-pressed',compact)};
+$('#density').innerHTML=icon('list')+'精簡列表';
+for(const b of document.querySelectorAll('[data-fast]'))b.onclick=()=>{
+ const k=b.dataset.fast,on=b.getAttribute('aria-pressed')==='true';
+ if(k==='quality')state.quality=on?0:4;
+ else state.designs=new Set(on?[]:k==='rct'?$rct:['systematic_review_meta']);
+ render();
+};
+$('#clearCompare').onclick=()=>{pairs=[];syncTools()};
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-save],[data-pair]');if(!b)return;
+ if(b.hasAttribute('data-save')){
+ refreshSaved();const id=b.dataset.save;
+ if(saved.has(id))saved.delete(id);else saved.add(id);
+ writeSaved()
+ report(!persist?'瀏覽器限制儲存，暫存於本頁':saved.has(id)?'已加入這台裝置的收藏':'已移除收藏');
+ if(onlySaved)render()
+ }else{
+ const id=b.dataset.pair;
+ if(pairs.includes(id))pairs=pairs.filter(x=>x!==id);
+ else if(pairs.length<2)pairs.push(id);else return report('請先取消一篇，或清空比較清單');
+ }
+ syncTools()
+});
+$('#openCompare').onclick=()=>{
+ if(pairs.length!==2)return;
+ const papers=pairs.map(k=>records.get(k)),fields=[
+ ['文獻',(a)=>titles(a)[0]],['出處',a=>[a.journal,a.year].filter(Boolean).join(' · ')],['研究設計',a=>a.design_label],
+ ['樣本數',a=>a.sample_size],['研究場域',a=>a.setting],['主要結局',a=>a.primary_outcome],['效果量',a=>a.effect_size],['關鍵數據',a=>a.key_findings?.join('\n')],['品質評分',a=>isUnknown(a.quality)?'未判定':a.quality+' / 5'],['評分理由',a=>a.quality_rationale],['限制與偏誤',a=>Object.values(a.limitations||{}).filter(Boolean).join('\n')]];
+ $('#compBody').innerHTML=fields.map(([name,get])=>'<section><h3>'+name+'</h3><div>'+papers.map((a,i)=>'<p><b>'+('AB'[i])+'</b>'+esc(get(a)||'未提供')+'</p>').join('')+'</div></section>').join('');
+ $('#compare').showModal();$('#compare').scrollTop=0
+};
+$('#exitCompare').onclick=()=>$('#compare').close();
+function extras(a){return '<div class="tools2"><button data-pair="'+esc(a.pmid)+'"></button><button data-save="'+esc(a.pmid)+'"></button></div>'}
+function peek(a){
+ const data=[['主要結局',a.primary_outcome],['效果量',a.effect_size],['關鍵數據',a.key_findings?.[0]]].filter(x=>x[1]);
+ return data.length?'<details class="peek"><summary>結果速覽</summary>'+data.map(([k,v])=>'<p><strong>'+k+'</strong>'+esc(v)+'</p>').join('')+'<small>僅節錄摘要分析，研究方法與限制請見「查看分析」。</small></details>':''
+}
+
+
   function render(){
+    syncTools();
     syncFilters();
-    const rows=D_DATA.filter(match).sort(sorters[state.sort]);
-    $('#cnt').textContent=rows.length;
+    const rows=D_DATA.filter(a=>(!onlySaved||saved.has(String(a.pmid)))&&match(a)).sort(sorters[state.sort]);
+    $('#cnt').textContent=rows.length.toLocaleString('en-US');$('#cnt-total').textContent=D_META.total.toLocaleString('en-US');$('#filter-close').textContent='查看 '+rows.length.toLocaleString('en-US')+' 篇';
     $('#unknown-count').textContent='目前結果中的未判定：品質 '+rows.filter(a=>isUnknown(a.quality)).length+' 篇 · '+REL_UI[0]+' '+rows.filter(a=>isUnknown(a.rel_clinical)).length+' 篇 · '+REL_UI[1]+' '+rows.filter(a=>isUnknown(a.rel_education)).length+' 篇';
     const list=$('#list');
     if(!rows.length){
-      list.innerHTML='<div class="empty"><b>沒有符合的文獻</b>試著放寬篩選條件，或移除上方的已選條件。</div>';
+      list.innerHTML=onlySaved?'<div class="empty"><b>目前沒有符合條件的收藏</b>在搜尋結果點「收藏」，或調整領域與篩選條件。</div>':'<div class="empty"><b>沒有符合的文獻</b>試著放寬篩選條件，或移除上方的已選條件。</div>';
       renderFoot(rows); return;
     }
-    list.innerHTML=rows.map(a=>{
+    let offset=0;list.replaceChildren();function batch(){const html=rows.slice(offset,offset+30).map(a=>{
       const topics=a.topics.slice(0,3).map(t=>'<span class="tag topic">'+esc(t)+'</span>').join('');
       const flag=a.review?'<span class="qflag">待複核</span>':'';
       const [primary,secondary]=titles(a);
       return '<article class="card" data-pmid="'+esc(a.pmid)+'">'+
-        '<div class="ctop"><div class="ctitlewrap"><h2 class="ctitle">'+esc(primary)+'</h2>'+
-        (secondary?'<p class="ctitle-zh">'+esc(secondary)+'</p>':'')+'</div>'+flag+'</div>'+
-        '<p class="cjournal">'+esc(a.journal)+(a.year?' · '+esc(a.year):'')+'</p>'+
         '<div class="cmeta"><span class="tag design">'+esc(a.design_label)+'</span>'+topics+'</div>'+
+        '<div class="ctop"><div class="ctitlewrap"><h2 class="ctitle"><button class="read-title" aria-haspopup="dialog">'+hl(primary)+'</button></h2>'+
+        (secondary?'<p class="ctitle-zh'+(state.q&&secondary.toLowerCase().includes(state.q)?' hit':'')+'">'+hl(secondary)+'</p>':'')+'</div>'+flag+'</div>'+
+        '<p class="cjournal">'+esc(a.journal)+(a.year?' · '+esc(a.year):'')+'</p>'+
+        
+        peek(a)+
         '<div class="card-bottom"><div class="crel">'+qdots(a.quality)+relBar(a.rel_clinical,'c',a)+
-        relBar(a.rel_education,'e',a)+(a.sample_size?' <span>n='+esc(a.sample_size)+'</span>':'')+'<button class="score-help-text">評分說明</button></div>'+
-        '<div class="card-actions">'+(/^\d+$/.test(''+a.pmid)?'<a class="pubmed" href="https://pubmed.ncbi.nlm.nih.gov/'+encodeURIComponent(a.pmid)+'/" target="_blank" rel="noopener noreferrer">PubMed ↗</a>':(a.doi?'<a class="pubmed" href="https://doi.org/'+esc(a.doi)+'" target="_blank" rel="noopener noreferrer">DOI ↗</a>':''))+
+        relBar(a.rel_education,'e',a)+(a.sample_size?' <span>n='+esc(a.sample_size)+'</span>':'')+'</div>'+
+        '<div class="card-actions">'+extras(a)+(/^\d+$/.test(''+a.pmid)?'<a class="pubmed" href="https://pubmed.ncbi.nlm.nih.gov/'+encodeURIComponent(a.pmid)+'/" target="_blank" rel="noopener noreferrer">PubMed ↗</a>':(a.doi?'<a class="pubmed" href="https://doi.org/'+esc(a.doi)+'" target="_blank" rel="noopener noreferrer">DOI ↗</a>':''))+
         '<button class="view-analysis" aria-haspopup="dialog">查看分析 <span aria-hidden="true">→</span></button></div></div></article>';
     }).join('');
-    list.querySelectorAll('.view-analysis').forEach(b=>b.onclick=()=>openDetail(b.closest('.card').dataset.pmid));
+    list.insertAdjacentHTML('beforeend',html);offset+=30;syncTools();
+if(offset<rows.length){const more=document.createElement('button');more.id='more-papers';more.textContent='再看 '+Math.min(30,rows.length-offset)+' 篇（還有 '+(rows.length-offset).toLocaleString('en-US')+' 篇）';more.onclick=()=>{const i=offset;more.remove();batch();list.querySelectorAll('.read-title')[i]?.focus({preventScroll:true})};list.append(more)}}
+batch();list.onclick=e=>{const b=e.target.closest('.view-analysis,.read-title');if(b)openDetail(b.closest('.card').dataset.pmid)};
     renderFoot(rows);
   }
   function renderFoot(rows){
@@ -615,7 +816,9 @@ const REL_UI = DOMAIN === "fire" ? ["實務", "訓練"] : DOMAIN === "all" ? ["�
       '<div class="dsection" style="border:none">'+doiLink+pubmedLink+'</div>';
     $('#dclose').onclick=closeDetail;
     document.querySelectorAll('.card').forEach(c=>c.classList.toggle('selected',c.dataset.pmid===String(pmid)));
-    $('#detail').showModal();
+    const result=[...$('#detail').querySelectorAll('.dsection')].find(el=>el.querySelector('.dh')?.textContent==='結果');
+if(result){result.classList.add('results');result.querySelector('.dh').textContent='研究結果';$('#detail .djournal').after(result);const note=document.createElement('p');note.className='quality-note';note.textContent='AI 依摘要整理，請以原文為準。非臨床決策依據。';result.before(note)}
+$('#detail .dpmid').insertAdjacentHTML('afterend',extras(a));syncTools();$('#detail').showModal();
     $('#detail').scrollTop=0;
   }
   function row(k,v,mono){return '<div class="drow"><div class="dk">'+k+'</div><div class="dv'+(mono?' mono':'')+'">'+esc(isUnknown(v)?'未判定':v)+'</div></div>';}
@@ -652,10 +855,11 @@ const REL_UI = DOMAIN === "fire" ? ["實務", "訓練"] : DOMAIN === "all" ? ["�
   if(P.get('topic')&&topicCount[P.get('topic')]){state.topics.add(P.get('topic'));if(!topicsExpanded)$('#topics-more').click();}
   (P.get('design')||'').split(',').forEach(d=>{if(designCount[d])state.designs.add(d);});
   state.nation=P.get('nation')||'';
+  document.querySelector('.site-nav a[aria-current]').href='index.html#'+DOMAIN;
   document.getElementById('nav-stats').href='stats.html#'+(DOMAIN==='fire'?'fire':'ems');
   render();
   if(P.get('pmid'))openDetail(P.get('pmid'));
-  if(location.search)try{history.replaceState(null,'',location.pathname+location.hash);}catch(e){}
+  if(location.search)try{history.replaceState(null,'',location.href.split("?")[0]+location.hash);}catch(e){}
 })();
 </script>
 <script>
@@ -680,7 +884,7 @@ const REL_UI = DOMAIN === "fire" ? ["實務", "訓練"] : DOMAIN === "all" ? ["�
   function fill(){
     try{
       var t=document.getElementById('stamp-total').textContent;
-      var d=String(PULSE_META.generated||'').slice(5).replace('-','/');
+      var d=String(D_META.generated||'').slice(5).replace('-','/');
       document.getElementById('stamp-m-total').textContent=t;
       document.getElementById('stamp-m-date').textContent=d;
     }catch(e){}
