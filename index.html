@@ -207,6 +207,11 @@ header{padding:12px max(4%,calc((100% - 1230px)/2));gap:14px}.stamp{font-size:13
 #backupMsg:not(:empty){font-size:14px;margin-top:10px;padding:10px 12px;background:#e0ecff;color:#113a88;border-radius:8px}
 #backupReview{width:min(470px,94vw);margin:auto;max-height:90dvh;overflow:auto}#backupReview::backdrop{background:#071d47a6}#backupName{overflow-wrap:anywhere}.backupNumbers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}.backupNumbers div{border-radius:10px;background:#f1f5fc;padding:12px 0;text-align:center;font-size:14px}.backupNumbers div:first-child{background:#e2edff;color:#123d9d}.backupNumbers b{display:block;font:700 26px Arial;margin-bottom:6px}#backupReview .backupActions{margin-top:18px;justify-content:flex-end}
 @media(max-width:820px){#backupPanel,#backupReview{padding:15px}.backupActions{width:100%;gap:6px}.backupActions button{padding:8px;flex:1;font-size:14px}#confirmBackup{flex:2}#backupPanel p,.backupTop span{font-size:13px}}
+/* 使用與引用聲明（2026-12-28） */
+#about ul{margin:4px 0 12px;padding-left:22px;font-size:15px;color:var(--ink2)}#about p b{color:var(--ink)}#about p{margin:14px 0 4px}#about .cite{margin-top:6px}#terms{border-top:1px solid var(--line);margin-top:20px;outline:0}#terms h3{font-size:18px}
+#about .cite{background:var(--panel2);padding:12px;border-radius:8px;overflow-wrap:anywhere;user-select:all}#about a{color:var(--signal);overflow-wrap:anywhere;display:inline-block;padding:10px 0}
+.site-footer button{min-height:32px;white-space:nowrap}.footnote .terms-short{display:block;margin-top:8px}
+@media(max-width:820px){.site-footer button{min-height:44px}}
 </style></head>
 <body class="is-loading">
 <header>
@@ -307,8 +312,15 @@ header{padding:12px max(4%,calc((100% - 1230px)/2));gap:14px}.stamp{font-size:13
 <div id="dock" hidden><span id="dockText"></span><button id="clearCompare">清空</button><button id="openCompare">比較文獻</button></div>
 <dialog id="backupReview" aria-labelledby="backupTitle"><h2 id="backupTitle">確認匯入收藏</h2><p id="backupName"></p><div class="backupNumbers"><div><b id="newCount"></b>可新增</div><div><b id="dupCount"></b>重複</div><div><b id="missingCount"></b>找不到</div></div><p id="reviewNote"></p><div class="backupActions"><button id="cancelBackup" autofocus>取消</button><button id="confirmBackup"></button></div></dialog>
 <dialog id="compare" aria-labelledby="compTitle"><div class="compHead"><h2 id="compTitle">文獻比較</h2><button id="exitCompare" aria-label="關閉比較">✕</button></div><p>AI 僅依摘要整理。兩篇研究的族群與方法可能不同，請查閱原文，不作為臨床決策依據。</p><div id="compBody"></div></dialog>
-<footer class="site-footer"><span>製作：柯廷儒<span class="footer-org"><span class="sep"> · </span>新北市消防局 Paramedic</span></span><button id="about-btn" type="button">關於 PULSE</button></footer>
-<dialog id="about" class="guide" aria-labelledby="about-title"><button id="about-close" class="guide-close" aria-label="關閉關於 PULSE">×</button><h2 id="about-title">關於 PULSE</h2><p>院前實證知識庫，持續監測與整理院前救護文獻。</p><p>製作：柯廷儒<br>新北市消防局 Paramedic</p><p>資料來源：PubMed、CINAHL（涵蓋 <span class="cover-start">2025/01</span> 起）。AI 依摘要初步分析；中文標題為輔助參考，以原文為準。僅供實證檢索，非臨床決策依據。</p></dialog>
+<footer class="site-footer"><span>製作：柯廷儒<span class="footer-org"><span class="sep"> · </span>新北市消防局 Paramedic（個人製作，不代表機關立場）</span></span><button id="about-btn" type="button">關於與使用聲明</button></footer>
+<dialog id="about" class="guide" aria-labelledby="about-title"><button id="about-close" class="guide-close" aria-label="關閉關於 PULSE">×</button><h2 id="about-title">關於 PULSE</h2><p>院前實證知識庫，持續監測與整理院前救護文獻。</p><p>製作：柯廷儒<br>新北市消防局 Paramedic</p><p>資料來源：PubMed、CINAHL（涵蓋 <span class="cover-start">2025/01</span> 起）。AI 依摘要初步分析；中文標題為輔助參考，以原文為準。僅供實證檢索，非臨床決策依據。</p><section id="terms" tabindex="-1"><h3>使用與引用聲明</h3>
+<p><b>歡迎這樣使用，不必事先詢問</b></p><ul><li>個人查閱、學習，以及分享本站連結。</li><li>在教學、簡報、報告或研究中引用部分內容，並註明來源。</li></ul>
+<p><b>請先來信詢問</b></p><ul><li>整批下載、轉載或重新發布本站的分析資料。</li><li>用於商業產品、付費課程或付費服務。</li></ul>
+<p><b>建議引用格式</b></p><p class="cite">柯廷儒。PULSE 院前實證知識庫〔網站〕。資料更新日期：<span id="cite-date">—</span>。取自 https://ryan213006-create.github.io/pulse-viewer/</p>
+<p><b>權利範圍</b><br>本聲明適用於本站的分析整理、分類、統計圖表與網站設計。各篇文獻的標題、摘要與全文，權利屬於原作者或出版者；引用研究結果時，請查閱並引用原始文獻。</p>
+<p><b>內容限制</b><br>評分與分析由 AI 依摘要產生，可能有誤，不能取代專業判讀，也不作為臨床決策依據。</p>
+<p><b>製作身分</b><br>本站為個人製作，不代表新北市消防局立場。</p>
+<p><b>授權與合作洽詢</b><br><a href="mailto:pulse.ems.tw@gmail.com">pulse.ems.tw@gmail.com</a></p></section></dialog>
 <!-- 評分說明面板 -->
 <div class="guide-overlay" id="guide-overlay"></div>
 <dialog class="guide" id="guide" aria-labelledby="guide-title">
@@ -435,6 +447,7 @@ const REL_UI = DOMAIN === "fire" ? ["實務", "訓練"] : DOMAIN === "all" ? ["�
   const state = { q:'', topics:new Set(), designs:new Set(), nation:'',
     quality:0, clin:0, edu:0, review:0, sort:'quality', language:'zh', includeUnknown:false };
   document.getElementById('stamp-date').textContent = D_META.generated;
+  document.getElementById('cite-date').textContent = String(D_META.generated).replace(/-/g,'/');
   const COVER_START = D_META.coverage_start || '2025/01';  // 2026-11-06：由 report.py 依資料最早上架月份產生，不再寫死
   document.getElementById('stamp-range').textContent = COVER_START + ' ～ ' + String(D_META.generated).replace(/-/g,'/');
   document.querySelectorAll('.cover-start').forEach(el => el.textContent = COVER_START);
@@ -765,6 +778,7 @@ batch();list.onclick=e=>{const b=e.target.closest('.view-analysis,.read-title');
   }
   function renderFoot(rows){
     $('#foot').textContent='資料來源：PubMed、CINAHL（涵蓋 '+COVER_START+' 起）。AI 依摘要初步分析；中文標題為輔助參考，以原文為準。僅供院前實證檢索，非臨床決策依據。';
+    const short=document.createElement('span');short.className='terms-short';short.textContent='© 2026 柯廷儒｜PULSE 院前實證知識庫。歡迎瀏覽、分享連結與註明來源引用；整批轉載或商業使用，請先來信詢問。';$('#foot').append(short);
   }
 
   function openDetail(pmid){
@@ -859,6 +873,7 @@ $('#detail .dpmid').insertAdjacentHTML('afterend',extras(a));syncTools();$('#det
   document.getElementById('nav-stats').href='stats.html#'+(DOMAIN==='fire'?'fire':'ems');
   render();
   if(P.get('pmid'))openDetail(P.get('pmid'));
+  if(P.get('about')==='terms'){$('#about').showModal();$('#terms').focus({preventScroll:true});$('#terms').scrollIntoView();}
   if(location.search)try{history.replaceState(null,'',location.href.split("?")[0]+location.hash);}catch(e){}
 })();
 </script>

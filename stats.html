@@ -337,7 +337,7 @@ function draw(){
  <section class="rv"><h2>每月收錄篇數</h2><p class="sub">灰色月份改為每週抓取，PubMed 的主題標記較晚補上，所以偏少，不能和藍色直接比。</p><div class="panel">${monthsHTML(S)}</div></section></div>
  <section><h2>優先閱讀清單</h2><div class="row-tools"><p class="sub">${rel}相關 3 分、品質 4 分以上，最新的在前。分數由 AI 只讀摘要給出，請以原文為準，不作為臨床決策依據。</p><select id="mt" aria-label="依主題篩選"><option value="">全部主題（${S.must.length}）</option>${S.topics.map(t=>{const n=S.must.filter(a=>a.t.includes(t.t)).length;return n?`<option value="${esc(t.t)}">${esc(t.t)}（${n}）</option>`:"";}).join("")}</select></div><div id="must">${mustHTML(S)}</div></section>
  <section class="rv"><h2>最常出現的期刊</h2><p class="sub">想追蹤新文獻或找投稿方向時可以參考。</p><div class="panel"><div class="bars wide">${S.journals.map(j=>`<div class="bar"><span>${esc(j[0])}</span><span class="tr"><i class="fill" style="width:${j[1]/S.journals[0][1]*100}%"></i></span><span class="v">${f(j[1])}</span></div>`).join("")}</div></div></section>
- <footer>製作：柯廷儒 · 新北市消防局 Paramedic。資料來源：PubMed、CINAHL；地圖外形：Natural Earth。AI 依摘要初步分析，僅供實證檢索，非臨床決策依據。</footer>`;
+ <footer>製作：柯廷儒 · 新北市消防局 Paramedic（個人製作，不代表機關立場）。資料來源：PubMed、CINAHL；地圖外形：Natural Earth。AI 依摘要初步分析，僅供實證檢索，非臨床決策依據。<br>© 2026 柯廷儒｜PULSE 院前實證知識庫。歡迎瀏覽、分享連結與註明來源引用；整批轉載或商業使用，請先來信詢問。<a href="index.html?about=terms#${dom}" style="display:inline-block;padding:11px 0;color:#174fc9">使用與引用聲明</a></footer>`;
  const bindMore=()=>{const m=document.getElementById("more");if(m)m.onclick=()=>{const at=mustN;mustN+=10;re();document.querySelectorAll(".must a.t")[at]?.focus();};};
  const re=()=>{document.getElementById("must").innerHTML=mustHTML(S);bindMore();};bindMore();
  document.getElementById("mt").onchange=e=>{mustTopic=e.target.value;mustN=5;re();};
