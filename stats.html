@@ -144,7 +144,7 @@ nav a,.must a.t,#rest a{display:inline-flex;align-items:center}
 html{scroll-padding-top:56px}section,#evidence{scroll-margin-top:8px}
 
 /* 頁尾：與「查文獻」頁同一格式（2026-12-29），改一頁時另一頁要一起改 */
-.footnote{font-size:14px;line-height:1.7;color:var(--ink2);border-top:1px solid var(--line);padding-top:20px;margin-top:28px}.footnote .terms-short{display:block;margin-top:8px}
+.footnote{font-size:14px;line-height:1.7;color:var(--ink2);border-top:1px solid var(--line);padding-top:20px;margin-top:28px}
 .site-footer{position:fixed;bottom:0;left:0;right:0;z-index:70;min-height:42px;line-height:1.5;background:var(--panel);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:8px 40px;gap:16px;margin:0;font-size:14px;color:var(--ink2)}
 .site-footer a{display:inline-flex;align-items:center;min-height:32px;white-space:nowrap;color:var(--signal);font-size:14px;text-decoration:underline;text-underline-offset:3px}body{padding-bottom:54px}.up{bottom:58px}
 @media(max-width:820px){body{padding-bottom:0}.site-footer{position:static;margin-top:8px;padding:8px 16px;gap:8px}.site-footer a{min-height:44px}.footer-org{display:block}.sep{display:none}}
@@ -157,7 +157,7 @@ html{scroll-padding-top:56px}section,#evidence{scroll-margin-top:8px}
 <div class="seg" role="group" aria-label="文獻領域" id="dom"><button type="button" data-v="ems">院前救護</button><button type="button" data-v="fire">消防</button></div>
 <div id="app"></div>
 </main>
-<footer class="site-footer"><span>製作：柯廷儒<span class="footer-org"><span class="sep"> · </span>新北市消防局 Paramedic（個人製作，不代表機關立場）</span></span><a id="about-link" href="index.html?about=terms">關於與使用聲明</a></footer>
+<footer class="site-footer"><span>© 2026 柯廷儒<span class="footer-org"><span class="sep"> · </span>新北市消防局 Paramedic（個人製作，不代表機關立場）</span></span><a id="about-link" href="index.html?about=terms">關於與使用聲明</a></footer>
 <div class="tip" id="tip" role="status"></div>
 <script src="world_map.js"></script><script src="pulse_stats.js"></script><script src="pulse_stats_fire.js"></script>
 <script>
@@ -201,7 +201,7 @@ const $=s=>document.querySelector(s), el=(tag,c,html)=>{const x=document.createE
 const [topics,words,map,nations,pyr,month,must,journals]=[...app.querySelectorAll("section")].reduce((a,x,i)=>{if(!S.terms.length&&i===1)a.push(null);a.push(x);return a},[]);
 if(!$('.hero')){const hero=el('div','hero','');$('main').prepend(hero);hero.append($('h1'),$('#lead'),$('#dom'))}
 $('h1').textContent='研究趨勢與統計';
-$('#lead').textContent=S.coverage_start+' 至 '+S.last_added.replaceAll('-','/')+' 上架的文獻';
+$('#lead').textContent='資料來源：PubMed、CINAHL · 涵蓋 '+S.coverage_start+' ～ '+S.last_added.replaceAll('-','/');
 const labels=['收錄文獻','隨機對照試驗','優先閱讀','來自台灣'];
 const paths=['M4 3h12l4 4v14H4Z M8 10h8 M8 15h8','M8 3h8 M10 3v7L4 20h16l-6-10V3 M8 14h8','M5 3h14v18l-7-5-7 5Z','M12 22Q3 13 4 9a8 8 0 1 1 16 0q0 5-8 13 M15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0'];
 app.querySelectorAll('.kpi span').forEach((x,i)=>{x.textContent=labels[i]+'（篇）';x.insertAdjacentHTML('afterend','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="'+paths[i]+'"/></svg>')});
@@ -339,12 +339,12 @@ function draw(){
  <section class="rv"><h2>大家在研究什麼、什麼正在變熱</h2><p class="sub">面積越大，文獻越多。顏色越藍，代表${S.windows[1]}比前一年同期成長越多。</p><div class="panel"><div class="tree" id="tree"></div><p class="note" id="rest"></p>${heatKey}</div><p class="note">一篇文獻可屬於多個主題，加總可能超過總篇數。歸在「其他」的 ${f(S.other_n)} 篇未列入。只有兩年資料，還不算長期趨勢。</p></section>
  ${S.terms.length?`<section class="rv"><h2>標題裡的熱門關鍵字</h2><p class="sub">圓圈越大，提到的文章越多。數字是同期成長率。</p><div class="panel"></div></section>`:""}
  <section id="evidence"><h2>證據地圖</h2><div id="heatmap"></div></section>
- <section class="rv"><h2>哪些國家在做研究</h2><p class="sub">顏色越深，文獻越多。約 ${Math.round((S.total-known-st["多國／國際"])/S.total*100)}% 的文獻從摘要看不出國家，另有 ${Math.round(st["多國／國際"]/S.total*100)}% 是多國研究，都沒有畫進地圖。</p><div class="panel mapbox"><div>${worldHTML(S)}</div><div class="bars">${T.map(n=>bar(n[0],n[1],S.nations[0][1],link({nation:n[0]}))).join("")}</div></div></section>
+ <section class="rv"><h2>哪些國家在做研究</h2><p class="sub">顏色越深，文獻越多。約 ${Math.round((S.total-known-st["多國／國際"])/S.total*100)}% 的文獻從摘要看不出國家，另有 ${Math.round(st["多國／國際"]/S.total*100)}% 是多國研究，都沒有畫進地圖。地圖外形：Natural Earth。</p><div class="panel mapbox"><div>${worldHTML(S)}</div><div class="bars">${T.map(n=>bar(n[0],n[1],S.nations[0][1],link({nation:n[0]}))).join("")}</div></div></section>
  <div class="two"><section class="rv"><h2>證據強度的形狀</h2><p class="sub">越上層，證據等級通常越高；越寬，文獻越多。</p><div class="panel">${pyrHTML(S)}</div><p class="note">模擬研究 ${f(S.designs[S.groups.findIndex(g=>g.keys.includes("simulation_study"))])} 篇、質性研究 ${f(S.designs[S.groups.findIndex(g=>g.keys.includes("qualitative"))])} 篇不適用這個分層。</p></section>
  <section class="rv"><h2>每月收錄篇數</h2><p class="sub">灰色月份改為每週抓取，PubMed 的主題標記較晚補上，所以偏少，不能和藍色直接比。</p><div class="panel">${monthsHTML(S)}</div></section></div>
  <section><h2>優先閱讀清單</h2><div class="row-tools"><p class="sub">${rel}相關 3 分、品質 4 分以上，最新的在前。分數由 AI 只讀摘要給出，請以原文為準，不作為臨床決策依據。</p><select id="mt" aria-label="依主題篩選"><option value="">全部主題（${S.must.length}）</option>${S.topics.map(t=>{const n=S.must.filter(a=>a.t.includes(t.t)).length;return n?`<option value="${esc(t.t)}">${esc(t.t)}（${n}）</option>`:"";}).join("")}</select></div><div id="must">${mustHTML(S)}</div></section>
  <section class="rv"><h2>最常出現的期刊</h2><p class="sub">想追蹤新文獻或找投稿方向時可以參考。</p><div class="panel"><div class="bars wide">${S.journals.map(j=>`<div class="bar"><span>${esc(j[0])}</span><span class="tr"><i class="fill" style="width:${j[1]/S.journals[0][1]*100}%"></i></span><span class="v">${f(j[1])}</span></div>`).join("")}</div></div></section>
- <div class="footnote">資料來源：PubMed、CINAHL（涵蓋 ${S.coverage_start} 起）；地圖外形：Natural Earth。AI 依摘要初步分析；中文標題為輔助參考，以原文為準。僅供院前實證檢索，非臨床決策依據。<span class="terms-short">© 2026 柯廷儒｜PULSE 院前實證知識庫。歡迎瀏覽、分享連結與註明來源引用；整批轉載或商業使用，請先來信詢問。</span></div>`;
+ <div class="footnote">歡迎瀏覽、分享連結與註明來源引用；整批轉載或商業使用，請先來信詢問。</div>`;
  const bindMore=()=>{const m=document.getElementById("more");if(m)m.onclick=()=>{const at=mustN;mustN+=10;re();document.querySelectorAll(".must a.t")[at]?.focus();};};
  const re=()=>{document.getElementById("must").innerHTML=mustHTML(S);bindMore();};bindMore();
  document.getElementById("mt").onchange=e=>{mustTopic=e.target.value;mustN=5;re();};
