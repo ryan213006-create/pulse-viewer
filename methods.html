@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PULSE 方法與限制</title>
+<meta name="description" content="PULSE 院前實證知識庫怎麼收錄文獻、AI 怎麼分析與給分、有哪些限制。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--ink:#102849;--ink2:#415875;--signal:#174fc9;--signal-dim:#123fa5;--line:#dce5f2;--bg:#f1f5fb;--panel:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Microsoft JhengHei","PingFang TC","Noto Sans TC",Arial,sans-serif;padding-bottom:54px}
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;padding:12px 40px;background:var(--panel);border-bottom:1px solid var(--line)}
+.logo{font:700 24px Arial;letter-spacing:2px;color:var(--signal)}.brand-name{font-weight:700;margin-left:14px;font-size:15px}
+nav{display:flex;gap:24px}nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--ink2);text-decoration:none;border-bottom:3px solid transparent}nav a[aria-current]{color:var(--signal-dim);border-color:var(--signal)}
+main{max-width:860px;margin:0 auto;padding:28px 24px 40px}
+.hero{background:linear-gradient(107deg,#071e48,#10367e 53%,#1c54c1);color:#fff;border-radius:18px;padding:26px 28px;margin-bottom:22px}h1{font-size:28px;line-height:1.4;margin:0 0 6px}.hero p{margin:0;color:#dce8ff}
+section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 26px;margin-bottom:14px}
+h2{font-size:20px;line-height:1.5;margin:0 0 8px}h3{font-size:16px;margin:18px 0 4px}p{margin:6px 0 10px}ul{margin:6px 0 10px;padding-left:22px}li{margin:4px 0}
+.key{border-left:4px solid var(--signal)}.key li{font-weight:700}.key li span{font-weight:400}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.6}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--ink2)}td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+code{display:block;background:#f1f5fb;border:1px solid var(--line);border-radius:8px;padding:12px;font:14px/1.7 Consolas,monospace;overflow-wrap:anywhere;white-space:pre-wrap}summary{cursor:pointer;font-weight:700;color:var(--signal);min-height:44px;display:flex;align-items:center}
+main a{color:var(--signal);overflow-wrap:anywhere}a:focus-visible,summary:focus-visible{outline:3px solid #7fa3f3;outline-offset:2px}.small{font-size:14px;color:var(--ink2)}
+.site-footer{position:fixed;bottom:0;left:0;right:0;z-index:70;min-height:42px;line-height:1.5;background:var(--panel);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:8px 40px;gap:16px;font-size:14px;color:var(--ink2)}
+.site-footer a{display:inline-flex;align-items:center;min-height:32px;white-space:nowrap;color:var(--signal);text-underline-offset:3px}
+@media(max-width:820px){body{padding-bottom:0}header{padding:8px 14px;gap:2px 14px}.logo{font-size:20px}.brand-name{display:none}nav{gap:14px}nav a{font-size:14px;white-space:nowrap}main{padding:14px 12px 24px}.hero{padding:20px}h1{font-size:24px}section{padding:16px}.site-footer{position:static;padding:8px 16px}.site-footer a{min-height:44px}.org{display:block}.sep{display:none}}
+</style></head>
+<body>
+<header><div><span class="logo">PULSE</span><span class="brand-name">院前實證知識庫</span></div>
+<nav aria-label="主選單"><a href="index.html">查文獻</a><a href="stats.html">趨勢與統計</a><a href="methods.html" aria-current="page">方法與限制</a></nav></header>
+<main>
+<div class="hero"><h1>方法與限制</h1><p>文獻怎麼來、AI 做了什麼、哪些地方不能相信。</p></div>
+
+<section class="key"><h2>先知道這四件事</h2><ul>
+<li>這是文獻探索工具。<span>不是系統性回顧，也不是臨床指引。</span></li>
+<li>AI 只讀標題和摘要。<span>沒有讀全文。</span></li>
+<li>沒有經過人工逐篇核對。<span>我們不知道準確率，分類和數字都可能有錯。</span></li>
+<li>要引用或改變做法前，請讀原始論文。<span>每篇都附 PubMed 或 DOI 連結。</span></li></ul></section>
+
+<section><h2>資料來源與收錄</h2>
+<p>資料來源是 PubMed，每週自動檢索一次，抓取最近 8 天新上架的文獻。檢索沒有限制語言。</p>
+<div class="scroll"><table><thead><tr><th>目前資料</th><th class="n">院前救護</th><th class="n">消防</th></tr></thead><tbody id="nums"></tbody></table></div>
+<p class="small" id="asof"></p>
+<h3>收錄與排除</h3>
+<p>先用關鍵字檢索，再由 AI 判斷和院前救護或消防有沒有關係。兩種相關性都是 0 分的文章視為範圍外，不顯示在網站上。同一篇文章用 PubMed 編號去除重複。</p>
+<details><summary>看完整檢索式</summary><h3>院前救護（PubMed）</h3><code id="q-ems"></code><h3>消防（PubMed）</h3><code id="q-fire"></code></details>
+<p class="small">早期各次檢索的命中數沒有完整記錄。</p></section>
+
+<section><h2>AI 做了什麼</h2>
+<p>AI 依標題與摘要，判斷研究設計和主題、摘錄樣本數與主要結果、列出限制，並翻譯中文標題。之後由固定的程式規則檢查格式，再修正幾類容易誤導的呈現方式（見下表）。</p>
+<div class="scroll"><table><thead><tr><th>使用的模型</th><th class="n">院前救護</th><th class="n">消防</th></tr></thead><tbody id="models"></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>判讀規則版本</th><th class="n">院前救護</th><th class="n">消防</th></tr></thead><tbody id="rubrics"></tbody></table></div>
+<p class="small">篇數含範圍外的文章。<b>不同版本的規則不完全相同</b>，例如 2026-11-21 之後才有「非研究性文章」這一類。因此跨年比較研究設計的比例時要小心，差異可能來自規則，不是研究真的變了。</p></section>
+
+<section><h2>初篩分數代表什麼</h2>
+<p>1–5 分依研究設計，以及摘要裡看得到的方法線索給分，用途是<b>幫你決定先讀哪一篇</b>。它不是 RoB 2、ROBINS-I、AMSTAR 2 這類正式評讀的結果，也不是 GRADE 的證據確定性。研究做得嚴謹，結論也可能仍不確定。</p>
+<div class="scroll"><table><thead><tr><th>類別</th><th>怎麼處理</th><th class="n">院前救護</th><th class="n">消防</th></tr></thead><tbody id="kinds"></tbody></table></div>
+<p>臨床與教育相關性（消防為實務與訓練）是 0–3 分，表示<b>主題有多相關</b>，不代表證據有多強。「未判定」是 AI 從摘要判斷不出來，不等於 0 分。</p></section>
+
+<section><h2>品質控管</h2>
+<p>每週更新時，程式會自動找出互相矛盾的資料，例如「計畫書卻有分數」。找到的項目會列入清單，但不會自動改掉。</p>
+<div class="scroll"><table><thead><tr><th>自動檢查項目</th><th class="n">院前救護</th><th class="n">消防</th></tr></thead><tbody id="checks"></tbody></table></div>
+<p class="small">列入清單不一定是錯誤。<b>本站沒有做過人工一致性驗證</b>，所以不宣稱評分可靠或準確。</p></section>
+
+<section><h2>主要限制</h2><ul>
+<li>沒有讀全文，摘要沒寫的方法細節看不到。摘要沒提，不代表研究沒做。</li>
+<li>只收錄 PubMed 的文獻，可能漏掉灰色文獻、機構報告、未收錄的期刊和部分中文文獻。</li>
+<li>消防區以職業健康和訓練文獻為主，火場戰術的資料很少，不能代表整個消防科學。</li>
+<li>剛上架的文獻可能還沒標上主題詞，最近幾個月的篇數會偏少。</li>
+<li>可能包含預印本，請留意期刊名稱。</li>
+<li>中文標題由 AI 翻譯，請以原文為準。</li>
+<li>站內查不到，不代表沒有人研究過。</li></ul></section>
+
+<section><h2>更新紀錄</h2><div class="scroll"><table><tbody>
+<tr><td>2026-12-29</td><td>補齊 2024 年院前文獻。研究計畫書與範疇回顧獨立成類；計畫書、質性研究、已撤稿文章不再給分；「品質分數」改名「初篩分數」；預設改為最新收錄在前；修正部分消防主題；暫時只顯示 PubMed 來源的文獻；新增本頁。</td></tr>
+<tr><td>2026-12-27</td><td>新增「趨勢與統計」，查文獻頁改版。</td></tr>
+<tr><td>2026-12-04</td><td>新增消防區。</td></tr>
+<tr><td>2026-11-21</td><td>研究設計新增「指引／共識」與「非研究性文章」。舊文章只重新判讀原本無法分類的部分。</td></tr>
+<tr><td>2026-08-22</td><td>調整相關性判準，並重新分析當時的全部文章。</td></tr></tbody></table></div></section>
+
+<section><h2>AI 使用聲明與錯誤回報</h2>
+<p>本站使用 Anthropic 的 Claude 模型，依文獻標題與摘要進行研究設計分類、重點摘錄、中文標題翻譯與初篩評分，內容未經人工逐篇核對。網站製作者負責判讀規則的設計與網站維護。</p>
+<p>發現分類或數字有錯，請來信 <a href="mailto:pulse.ems.tw@gmail.com">pulse.ems.tw@gmail.com</a>，附上文章的 PMID。</p></section>
+</main>
+<footer class="site-footer"><span>© 2026 柯廷儒<span class="org"><span class="sep"> · </span>新北市消防局 Paramedic（個人製作，不代表機關立場）</span></span><a href="index.html?about=terms">關於與使用聲明</a></footer>
+<script src="pulse_stats.js"></script><script src="pulse_stats_fire.js"></script>
+<script>
+(function(){
+const E=typeof PULSE_STATS!=="undefined"?PULSE_STATS:{},F=typeof PULSE_FIRE_STATS!=="undefined"?PULSE_FIRE_STATS:{},e=E.method||{},f=F.method||{};
+const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),n=v=>v==null?"—":Number(v).toLocaleString("en-US");
+const row=(a,x,y,mid)=>`<tr><td>${esc(a)}</td>${mid!=null?`<td>${mid}</td>`:""}<td class="n">${n(x)}</td><td class="n">${n(y)}</td></tr>`;
+$("nums").innerHTML=row("檢索後分析的文獻",e.db_total,f.db_total)+row("範圍外，不顯示",e.out_of_scope,f.out_of_scope)+row("網站上顯示",E.total,F.total);
+$("asof").textContent=E.generated?"院前涵蓋 "+E.coverage_start+" 起，消防涵蓋 "+(F.coverage_start||"—")+" 起上架的文獻。資料更新："+E.generated.replaceAll("-","/")+"。兩區有部分文章重複。":"資料載入失敗，請重新整理頁面。";
+const merge=(a,b)=>[...new Set([...(a||[]),...(b||[])].map(x=>x[0]))].map(k=>[k,((a||[]).find(x=>x[0]===k)||[,0])[1],((b||[]).find(x=>x[0]===k)||[,0])[1]]);
+$("models").innerHTML=merge(e.models,f.models).map(x=>row(x[0],x[1],x[2])).join("")||row("—");
+$("rubrics").innerHTML=merge(e.rubrics,f.rubrics).map(x=>row(x[0],x[1],x[2])).join("")||row("—");
+$("checks").innerHTML=merge(e.checks,f.checks).map(x=>row(x[0],x[1],x[2])).join("")||row("—");
+$("kinds").innerHTML=row("研究計畫書",e.protocols,f.protocols,"還沒有結果，不給分。預定人數與設計假設分開標示")+row("質性研究",e.qualitative,f.qualitative,"不給分。量化研究的標準不適用")+row("範疇回顧",e.scoping,f.scoping,"和系統性回顧分開列，分數僅供參考")+row("已撤稿",e.retracted,f.retracted,"標示撤稿，不給分");
+$("q-ems").textContent=e.query||"—";$("q-fire").textContent=f.query||"—";
+})();
+</script>
+</body></html>

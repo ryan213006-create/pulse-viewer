@@ -212,16 +212,21 @@ header{padding:12px max(4%,calc((100% - 1230px)/2));gap:14px}.stamp{font-size:13
 #about .cite{background:var(--panel2);padding:12px;border-radius:8px;overflow-wrap:anywhere;user-select:all}#about a{color:var(--signal);overflow-wrap:anywhere;display:inline-block;padding:10px 0}
 .site-footer button{min-height:32px;white-space:nowrap}
 @media(max-width:820px){.site-footer button{min-height:44px}}
+/* 呈現規則（2026-12-29）：計畫書、撤稿、不適用分數 */
+.plan{margin:10px 0 0;padding:9px 12px;border-left:3px solid #7a5a12;background:#fff8e6;color:#5b430d;font-size:14px;line-height:1.6;border-radius:0 8px 8px 0}
+.retract{margin:10px 0 0;padding:9px 12px;border-left:3px solid #b42318;background:#fef1f0;color:#8a1c13;font-size:14px;line-height:1.6;border-radius:0 8px 8px 0}.retract b{display:inline}
+.score.na{color:var(--ink3)}#qual-note{margin:0 0 12px;padding:10px 14px;background:#eaf1ff;border-radius:10px;font-size:14px;color:#17396f}#qual-note button{border:0;background:none;color:var(--signal);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:32px;cursor:pointer}
+@media(max-width:820px){#qual-note button{min-height:44px}.site-nav{gap:14px}.site-nav a{font-size:14px;white-space:nowrap}header .brand-name,header .pulse-line{display:none!important}header .brand{flex:0 0 auto}}
 </style></head>
 <body class="is-loading">
 <header>
   <div class="brand"><span class="logo">PULSE</span><svg class="pulse-line" viewBox="0 0 44 24" aria-hidden="true"><polyline pathLength="100" points="0,12 12,12 17,5 23,20 29,8 33,12 44,12" fill="none" stroke="var(--signal)" stroke-width="2"/></svg><span class="brand-name">院前實證知識庫</span></div>
-  <nav class="site-nav" aria-label="主選單"><a href="index.html" aria-current="page">查文獻</a><a id="nav-stats" href="stats.html">趨勢與統計</a></nav>
+  <nav class="site-nav" aria-label="主選單"><a href="index.html" aria-current="page">查文獻</a><a id="nav-stats" href="stats.html">趨勢與統計</a><a id="nav-methods" href="methods.html">方法與限制</a></nav>
   <button type="button" class="stamp-m" id="stamp-m" aria-label="資料說明"><b id="stamp-m-total">—</b> 篇 · 更新 <span id="stamp-m-date">—</span> <span class="info">ⓘ</span></button>
-  <div class="stamp">資料來源：PubMed、CINAHL · 涵蓋 <b id="stamp-range">—</b><br>資料更新 <b id="stamp-date">—</b> · 共 <b id="stamp-total">—</b> 篇文獻</div>
+  <div class="stamp">資料來源：PubMed · 涵蓋 <b id="stamp-range">—</b><br>資料更新 <b id="stamp-date">—</b> · 共 <b id="stamp-total">—</b> 篇文獻</div>
 </header>
 
-<div class="sky"><section class="search-area" aria-label="搜尋文獻"><svg aria-hidden="true" class="wave" viewBox="0 0 530 120"><path fill="none" stroke="#9beaff" stroke-width="2" d="M0 55H64Q76 55 83 46T100 46T119 55H147L157 67 167 12 182 95 194 55H222Q232 55 246 38T277 40T306 55H342Q355 55 360 45T377 48T399 55H423L432 65 444 12 457 95 474 55H530"/></svg><div class="seg domain-seg" role="group" aria-label="文獻領域" id="f-domain" hidden><button type="button" data-v="all">全部</button><button type="button" data-v="ems">院前救護</button><button type="button" data-v="fire">消防</button></div><div class="section-heading"><div><h1>探索院前實證</h1></div><p>PubMed　/　CINAHL</p></div>
+<div class="sky"><section class="search-area" aria-label="搜尋文獻"><svg aria-hidden="true" class="wave" viewBox="0 0 530 120"><path fill="none" stroke="#9beaff" stroke-width="2" d="M0 55H64Q76 55 83 46T100 46T119 55H147L157 67 167 12 182 95 194 55H222Q232 55 246 38T277 40T306 55H342Q355 55 360 45T377 48T399 55H423L432 65 444 12 457 95 474 55H530"/></svg><div class="seg domain-seg" role="group" aria-label="文獻領域" id="f-domain" hidden><button type="button" data-v="all">全部</button><button type="button" data-v="ems">院前救護</button><button type="button" data-v="fire">消防</button></div><div class="section-heading"><div><h1>探索院前實證</h1></div><p>PubMed</p></div>
     <div class="fgroup">
       <label class="flabel" for="q">關鍵字（標題）</label>
       <div class="search-row"><input class="search" type="search" id="q" placeholder="輸入中英文標題關鍵字" autocomplete="off">
@@ -242,8 +247,8 @@ header{padding:12px max(4%,calc((100% - 1230px)/2));gap:14px}.stamp{font-size:13
     </details>
     <details class="score-filters" open><summary>評分條件 <span id="scores-selected"></span></summary>
     <div class="fgroup">
-      <label class="flabel">品質分數（≥）</label>
-      <div class="seg" role="group" aria-label="品質分數門檻" id="f-quality">
+      <label class="flabel">初篩分數（≥）</label>
+      <div class="seg" role="group" aria-label="初篩分數門檻" id="f-quality">
         <button data-v="0" class="on">全部</button>
         <button data-v="3">≥3</button>
         <button data-v="4">≥4</button>
@@ -287,14 +292,15 @@ header{padding:12px max(4%,calc((100% - 1230px)/2));gap:14px}.stamp{font-size:13
 <input hidden type="file" id="backupFile" accept=".json,application/json">
 <p id="saveWarning"></p><p>換裝置時，請帶著匯出的 JSON 檔，在新裝置選「匯入收藏」。備份只含文獻識別碼、版本及匯出時間。</p>
 <div id="backupMsg" role="status"></div></section><p id="savedNote" hidden></p>
-<div class="fast"><b>快速篩選</b><button data-fast="quality">品質 ≥ 4</button><button data-fast="rct">RCT</button><button data-fast="review">系統性回顧</button></div><div id="selected-filters" class="selected-filters" aria-label="已選條件"></div>
+<div class="fast"><b>快速篩選</b><button data-fast="quality">初篩 ≥ 4</button><button data-fast="rct">RCT</button><button data-fast="review">系統性回顧</button></div><div id="selected-filters" class="selected-filters" aria-label="已選條件"></div>
     <div class="toolbar">
       <label class="language">標題語言 <select id="language"><option value="zh">中文優先</option><option value="en">英文優先</option></select></label>
       <div class="count"><b id="cnt" aria-live="polite">0</b> / <span id="cnt-total">0</span> 篇符合</div>
       <div class="sortsel">
         <label for="sort">排序</label>
         <select id="sort">
-          <option value="quality">品質分數 高→低</option>
+          <option value="added">最新收錄</option>
+          <option value="quality">初篩分數 高→低</option>
           <option value="clin">臨床相關 高→低</option>
           <option value="edu">教育相關 高→低</option>
           <option value="year">出版年 新→舊</option>
@@ -302,7 +308,7 @@ header{padding:12px max(4%,calc((100% - 1230px)/2));gap:14px}.stamp{font-size:13
         </select>
       </div>
     </div>
-    <p id="unknown-count" class="unknown-count" aria-live="polite"></p>
+    <p id="unknown-count" class="unknown-count" aria-live="polite"></p><p id="qual-note" hidden></p>
     <div class="quality-note">AI 依摘要初評，請以原文為準。非臨床決策依據。 <button class="score-help-text">評分說明</button></div><div id="list"><div class="loading-box" aria-live="polite"><svg class="loading-ecg" viewBox="0 0 120 32" aria-hidden="true"><polyline pathLength="100" points="0,16 30,16 38,16 44,6 52,28 60,10 66,16 120,16" fill="none" stroke="var(--signal)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><p>正在載入文獻資料…</p></div><div class="card skel" aria-hidden="true"><i class="sk w90"></i><i class="sk w70"></i><i class="sk w40"></i><i class="sk w60 mt"></i></div><div class="card skel" aria-hidden="true"><i class="sk w90"></i><i class="sk w70"></i><i class="sk w40"></i><i class="sk w60 mt"></i></div><div class="card skel" aria-hidden="true"><i class="sk w90"></i><i class="sk w70"></i><i class="sk w40"></i><i class="sk w60 mt"></i></div></div>
     <div class="footnote" id="foot"></div>
   </main>
@@ -313,7 +319,7 @@ header{padding:12px max(4%,calc((100% - 1230px)/2));gap:14px}.stamp{font-size:13
 <dialog id="backupReview" aria-labelledby="backupTitle"><h2 id="backupTitle">確認匯入收藏</h2><p id="backupName"></p><div class="backupNumbers"><div><b id="newCount"></b>可新增</div><div><b id="dupCount"></b>重複</div><div><b id="missingCount"></b>找不到</div></div><p id="reviewNote"></p><div class="backupActions"><button id="cancelBackup" autofocus>取消</button><button id="confirmBackup"></button></div></dialog>
 <dialog id="compare" aria-labelledby="compTitle"><div class="compHead"><h2 id="compTitle">文獻比較</h2><button id="exitCompare" aria-label="關閉比較">✕</button></div><p>AI 僅依摘要整理。兩篇研究的族群與方法可能不同，請查閱原文，不作為臨床決策依據。</p><div id="compBody"></div></dialog>
 <footer class="site-footer"><span>© 2026 柯廷儒<span class="footer-org"><span class="sep"> · </span>新北市消防局 Paramedic（個人製作，不代表機關立場）</span></span><button id="about-btn" type="button">關於與使用聲明</button></footer>
-<dialog id="about" class="guide" aria-labelledby="about-title"><button id="about-close" class="guide-close" aria-label="關閉關於 PULSE">×</button><h2 id="about-title">關於 PULSE</h2><p>院前實證知識庫，持續監測與整理院前救護與消防文獻。</p><p>製作：柯廷儒，新北市消防局 Paramedic。<br>本站為個人製作，不代表新北市消防局立場。</p><p>資料來源：PubMed、CINAHL（涵蓋 <span class="cover-start">2025/01</span> 起）。</p><section id="terms" tabindex="-1"><h3>使用與引用聲明</h3>
+<dialog id="about" class="guide" aria-labelledby="about-title"><button id="about-close" class="guide-close" aria-label="關閉關於 PULSE">×</button><h2 id="about-title">關於 PULSE</h2><p>院前實證知識庫，持續監測與整理院前救護與消防文獻。</p><p>製作：柯廷儒，新北市消防局 Paramedic。<br>本站為個人製作，不代表新北市消防局立場。</p><p>資料來源：PubMed（涵蓋 <span class="cover-start">2025/01</span> 起）。</p><p>怎麼收錄、怎麼評分、有哪些限制，請看<a href="methods.html">方法與限制</a>。</p><section id="terms" tabindex="-1"><h3>使用與引用聲明</h3>
 <p><b>歡迎這樣使用，不必事先詢問</b></p><ul><li>個人查閱、學習，以及分享本站連結。</li><li>在教學、簡報、報告或研究中引用部分內容，並註明來源。</li></ul>
 <p><b>請先來信詢問</b></p><ul><li>整批下載、轉載或重新發布本站的分析資料。</li><li>用於商業產品、付費課程或付費服務。</li></ul>
 <p><b>建議引用格式</b></p><p class="cite">柯廷儒。PULSE 院前實證知識庫〔網站〕。資料更新日期：<span id="cite-date">—</span>。取自 https://ryan213006-create.github.io/pulse-viewer/</p>
@@ -325,14 +331,14 @@ header{padding:12px max(4%,calc((100% - 1230px)/2));gap:14px}.stamp{font-size:13
 <dialog class="guide" id="guide" aria-labelledby="guide-title">
   <button class="guide-close" id="guide-close" aria-label="關閉評分說明">✕</button>
   <h2 id="guide-title">評分說明</h2>
-  <div class="sub">這些分數怎麼來的？如何正確使用？</div>
-  <p class="unknown-explainer"><strong>未判定</strong>：模型依摘要無法判定。這與 0 分不同，不能解讀為品質低或沒有相關性。</p>
+  <div class="sub">分數由 AI 只讀摘要產生，未經人工核對，僅供初篩。完整說明見<a href="methods.html">方法與限制</a>。</div>
+  <p class="unknown-explainer"><strong>未判定</strong>：模型依摘要無法判定。這與 0 分不同，不能解讀為品質低或沒有相關性。<br><strong>不適用</strong>：研究計畫書還沒有結果；質性研究不能用量化研究的標準評分；非原始研究與已撤稿文章也不給分。</p>
 
-  <h3>品質分數（1–5 分）</h3>
-  <p>依研究設計的嚴謹度分級，對照固定錨點給分，每篇的「評分理由」會說明是對照哪個特徵。</p>
+  <h3>初篩分數（1–5 分）</h3>
+  <p>依研究設計與摘要裡看得到的方法線索給分，幫你決定先讀哪一篇。這不是正式的偏誤風險評估，也不代表結論有多可信。</p>
   <table>
-    <tr><th>分數</th><th>對應的研究品質</th></tr>
-    <tr><td>5</td><td>多中心或大型嚴謹 RCT（盲性、意向治療、樣本量足）；或高品質 PRISMA 系統性回顧</td></tr>
+    <tr><th>分數</th><th>AI 給分時對照的特徵</th></tr>
+    <tr><td>5</td><td>多中心或大型嚴謹 RCT（盲性、意向治療、樣本量足）；或依 PRISMA 進行的系統性回顧（提到 PRISMA 不等於方法一定嚴謹）</td></tr>
     <tr><td>4</td><td>單中心 RCT，或大型前瞻世代研究有良好校正（多變項／propensity）、限制少</td></tr>
     <tr><td>3</td><td>一般觀察性研究（回溯世代、病例對照）有基本校正但有明顯限制；或設計良好的教育介入</td></tr>
     <tr><td>2</td><td>小樣本、單中心、無對照或校正薄弱；無對照的前後比較；小型模擬研究</td></tr>
@@ -350,8 +356,8 @@ header{padding:12px max(4%,calc((100% - 1230px)/2));gap:14px}.stamp{font-size:13
 
   <h3>臨床相關（0–3）｜對院前實務的影響</h3>
   <table>
-    <tr><td>3</td><td>直接改變院前處置決策（用藥、術式、流程、檢傷）</td></tr>
-    <tr><td>2</td><td>與院前實務相關但不直接改變決策（流行病學、系統面、預後因子）</td></tr>
+    <tr><td>3</td><td>主題直接涉及院前處置決策（用藥、術式、流程、檢傷），不代表證據足以改變做法</td></tr>
+    <tr><td>2</td><td>與院前實務相關，但不直接涉及處置決策（流行病學、系統面、預後因子）</td></tr>
     <tr><td>1</td><td>邊緣相關（院前─院內交界、間接關聯）</td></tr>
     <tr><td>0</td><td>與院前實務無關</td></tr>
   </table>
@@ -367,7 +373,7 @@ header{padding:12px max(4%,calc((100% - 1230px)/2));gap:14px}.stamp{font-size:13
 
   <div class="note">
     <b>如何正確使用這些分數</b><br>
-    這些分數由 AI（Claude Haiku）依上述判準、<b>只讀「摘要」</b>產生，是<b>快速篩選與初步分級的參考，不是取代專業判讀</b>。方向大致可靠（高品質 RCT 不會被打成低分），但邊界案例（如 3 分與 4 分之間）可能有誤差，統計細節也因只讀摘要而有系統性缺漏。要深究某篇，請點開看「評分理由」與「設計證據」，並連到 PubMed 看原文。<br>
+    這些分數由 AI（Claude Haiku）依上述判準、<b>只讀「摘要」</b>產生，是<b>快速篩選與初步分級的參考，不是取代專業判讀</b>。目前沒有人工驗證，不知道準確率；分類與數字都可能有錯，統計細節也因只讀摘要而有缺漏。要深究某篇，請點開看「評分理由」與「設計證據」，並連到 PubMed 看原文。<br>
     —— 本系統定位是「文獻的生命監視器」，持續監測與提示；深度判讀仍是人的事。
   </div>
 </dialog>
@@ -444,7 +450,7 @@ const REL_UI = DOMAIN === "fire" ? ["實務", "訓練"] : DOMAIN === "all" ? ["�
 (function(){
   const $ = s => document.querySelector(s);
   const state = { q:'', topics:new Set(), designs:new Set(), nation:'',
-    quality:0, clin:0, edu:0, review:0, sort:'quality', language:'zh', includeUnknown:false };
+    quality:0, clin:0, edu:0, review:0, sort:'added', language:'zh', includeUnknown:false, withQual:false };
   document.getElementById('stamp-date').textContent = D_META.generated;
   document.getElementById('cite-date').textContent = String(D_META.generated).replace(/-/g,'/');
   const COVER_START = D_META.coverage_start || '2025/01';  // 2026-11-06：由 report.py 依資料最早上架月份產生，不再寫死
@@ -482,10 +488,10 @@ const REL_UI = DOMAIN === "fire" ? ["實務", "訓練"] : DOMAIN === "all" ? ["�
   const designCount={};
   D_DATA.forEach(a=>{const k=dkey(a);designCount[k]=(designCount[k]||0)+1;});
   const designBox=$('#f-design');
-  const dorder=['RCT','cluster_RCT','systematic_review_meta','cohort_prospective',
+  const dorder=['RCT','cluster_RCT','systematic_review_meta','scoping_review','cohort_prospective',
     'cohort_retrospective','case_control','cross_sectional','before_after',
     'educational_intervention','simulation_study','qualitative','case_series',
-    'ecological_time_series','guideline_consensus','non_research_article','unclear'];
+    'ecological_time_series','guideline_consensus','study_protocol','non_research_article','unclear'];
   dorder.forEach(d=>{
     if(!designCount[d]) return;
     const c=document.createElement('button');
@@ -524,7 +530,7 @@ const REL_UI = DOMAIN === "fire" ? ["實務", "訓練"] : DOMAIN === "all" ? ["�
     if(state.q)items.push(['關鍵字：'+state.q,()=>{state.q='';$('#q').value='';}]);
     state.topics.forEach(t=>items.push([t,()=>state.topics.delete(t)]));
     state.designs.forEach(d=>items.push([dlabel(d),()=>state.designs.delete(d)]));
-    for(const [key,label] of [['quality','品質'],['clin',REL_UI[0]],['edu',REL_UI[1]]])if(state[key])items.push([label+' ≥ '+state[key],()=>state[key]=0]);
+    for(const [key,label] of [['quality','初篩'],['clin',REL_UI[0]],['edu',REL_UI[1]]])if(state[key])items.push([label+' ≥ '+state[key],()=>state[key]=0]);
     $('#include-unknown').checked=state.includeUnknown;
     if(state.includeUnknown)items.push(['包含未判定',()=>state.includeUnknown=false]);
     if(state.nation)items.push(['國家：'+state.nation,()=>state.nation='']);
@@ -552,7 +558,7 @@ const REL_UI = DOMAIN === "fire" ? ["實務", "訓練"] : DOMAIN === "all" ? ["�
   $('#sort').onchange=e=>{state.sort=e.target.value;render();};
   $('#reset').onclick=()=>{
     state.q='';state.nation='';state.topics.clear();state.designs.clear();
-    state.quality=0;state.clin=0;state.edu=0;state.review=0;state.includeUnknown=false;
+    state.quality=0;state.clin=0;state.edu=0;state.review=0;state.includeUnknown=false;state.withQual=false;
     $('#q').value='';
     document.querySelectorAll('.chip.on').forEach(c=>c.classList.remove('on'));
     ['f-quality','f-clin','f-edu','f-review'].forEach(id=>{
@@ -560,6 +566,7 @@ const REL_UI = DOMAIN === "fire" ? ["實務", "訓練"] : DOMAIN === "all" ? ["�
     });
     render();
   };
+  let skipQuality=false;
   function match(a){
     if(state.q){
       const hay=((a.title||'')+' '+(a.title_zh||'')).toLowerCase();
@@ -567,7 +574,8 @@ const REL_UI = DOMAIN === "fire" ? ["實務", "訓練"] : DOMAIN === "all" ? ["�
     }
     if(state.topics.size && !a.topics.some(t=>state.topics.has(t))) return false;
     if(state.designs.size && !state.designs.has(dkey(a))) return false;
-    if(state.quality && !(state.includeUnknown && isUnknown(a.quality)) && (a.quality||0) < state.quality) return false;
+    // 沒有分數分兩種：a.na 有值＝不適用（計畫書、質性研究、撤稿…），沒有值＝AI 判不出來（未判定）
+    if(state.quality && !skipQuality && (a.quality||0) < state.quality && !(state.includeUnknown && isUnknown(a.quality) && !a.na) && !(state.withQual && a.na==='質性研究')) return false;
     if(state.clin && !(state.includeUnknown && isUnknown(a.rel_clinical)) && (a.rel_clinical||0) < state.clin) return false;
     if(state.edu && !(state.includeUnknown && isUnknown(a.rel_education)) && (a.rel_education||0) < state.edu) return false;
     if(state.nation && !(a.nations||[]).includes(state.nation)) return false;
@@ -575,6 +583,7 @@ const REL_UI = DOMAIN === "fire" ? ["實務", "訓練"] : DOMAIN === "all" ? ["�
     return true;
   }
   const sorters={
+    added:(a,b)=>(b.added||'').localeCompare(a.added||'')||(b.year||0)-(a.year||0),
     quality:(a,b)=>(b.quality||0)-(a.quality||0)||(b.rel_clinical||0)-(a.rel_clinical||0),
     clin:(a,b)=>(b.rel_clinical||0)-(a.rel_clinical||0)||(b.quality||0)-(a.quality||0),
     edu:(a,b)=>(b.rel_education||0)-(a.rel_education||0)||(b.quality||0)-(a.quality||0),
@@ -593,7 +602,8 @@ const REL_UI = DOMAIN === "fire" ? ["實務", "訓練"] : DOMAIN === "all" ? ["�
     return '<span class="score'+(unknown?' unknown':'')+'" data-score="'+field+'" data-unknown="'+unknown+'">'+text+
       (unknown?'<button class="score-help" aria-label="'+label+'未判定：模型依摘要無法判定。開啟評分說明" title="模型依摘要無法判定">?</button>':'')+'</span>';
   }
-  function qdots(n){return score(n,5,'品質','quality');}
+  function qdots(a){return a.na&&isUnknown(a.quality)?'<span class="score unknown na" data-score="quality">初篩 不適用（'+esc(a.na)+'）</span>':score(a.quality,5,'初篩','quality');}
+  const NOTE_PLAN='這是研究計畫，還沒有結果。', RETRACT='<p class="retract"><b>這篇已被撤稿。</b>不應作為證據引用，請看 PubMed 的撤稿說明。</p>';
   function relBar(n,cls,a){return score(n,3,REL(a)[cls==='c'?0:1],cls==='c'?'clinical':'education');}
   function esc(s){return (s==null?'':''+s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 const key='pulse-search-studio-bookmarks-v1';
@@ -731,14 +741,16 @@ $('#openCompare').onclick=()=>{
  if(pairs.length!==2)return;
  const papers=pairs.map(k=>records.get(k)),fields=[
  ['文獻',(a)=>titles(a)[0]],['出處',a=>[a.journal,a.year].filter(Boolean).join(' · ')],['研究設計',a=>a.design_label],
- ['樣本數',a=>a.sample_size],['研究場域',a=>a.setting],['主要結局',a=>a.primary_outcome],['效果量',a=>a.effect_size],['關鍵數據',a=>a.key_findings?.join('\n')],['品質評分',a=>isUnknown(a.quality)?'未判定':a.quality+' / 5'],['評分理由',a=>a.quality_rationale],['限制與偏誤',a=>Object.values(a.limitations||{}).filter(Boolean).join('\n')]];
+ ['樣本數',a=>a.planned_n?'預定 '+a.planned_n+'（計畫）':a.sample_size],['研究場域',a=>a.setting],['主要結果',a=>a.primary_outcome],['效應量',a=>a.design==='study_protocol'?'尚無結果（研究計畫）'+(a.assumption?'。設計假設：'+a.assumption:''):a.effect_size],['關鍵數據',a=>a.key_findings?.join('\n')],['初篩分數',a=>!isUnknown(a.quality)?a.quality+' / 5':a.na?'不適用（'+a.na+'）':'未判定'],['評分理由',a=>a.quality_rationale],['限制與偏誤',a=>Object.values(a.limitations||{}).filter(Boolean).join('\n')]];
  $('#compBody').innerHTML=fields.map(([name,get])=>'<section><h3>'+name+'</h3><div>'+papers.map((a,i)=>'<p><b>'+('AB'[i])+'</b>'+esc(get(a)||'未提供')+'</p>').join('')+'</div></section>').join('');
  $('#compare').showModal();$('#compare').scrollTop=0
 };
 $('#exitCompare').onclick=()=>$('#compare').close();
 function extras(a){return '<div class="tools2"><button data-pair="'+esc(a.pmid)+'"></button><button data-save="'+esc(a.pmid)+'"></button></div>'}
 function peek(a){
- const data=[['主要結局',a.primary_outcome],['效果量',a.effect_size],['關鍵數據',a.key_findings?.[0]]].filter(x=>x[1]);
+ if(a.retracted)return RETRACT;
+ if(a.design==='study_protocol')return '<p class="plan"><b>'+NOTE_PLAN+'</b>'+(a.planned_n?'預定樣本數 '+esc(a.planned_n)+'。':'')+'</p>';
+ const data=[['主要結果',a.primary_outcome],['效應量',a.effect_size],['關鍵數據',a.key_findings?.[0]]].filter(x=>x[1]);
  return data.length?'<details class="peek"><summary>結果速覽</summary>'+data.map(([k,v])=>'<p><strong>'+k+'</strong>'+esc(v)+'</p>').join('')+'<small>僅節錄摘要分析，研究方法與限制請見「查看分析」。</small></details>':''
 }
 
@@ -748,7 +760,10 @@ function peek(a){
     syncFilters();
     const rows=D_DATA.filter(a=>(!onlySaved||saved.has(String(a.pmid)))&&match(a)).sort(sorters[state.sort]);
     $('#cnt').textContent=rows.length.toLocaleString('en-US');$('#cnt-total').textContent=D_META.total.toLocaleString('en-US');$('#filter-close').textContent='查看 '+rows.length.toLocaleString('en-US')+' 篇';
-    $('#unknown-count').textContent='目前結果中的未判定：品質 '+rows.filter(a=>isUnknown(a.quality)).length+' 篇 · '+REL_UI[0]+' '+rows.filter(a=>isUnknown(a.rel_clinical)).length+' 篇 · '+REL_UI[1]+' '+rows.filter(a=>isUnknown(a.rel_education)).length+' 篇';
+    $('#unknown-count').textContent='目前結果中的未判定：初篩 '+rows.filter(a=>isUnknown(a.quality)&&!a.na).length+' 篇 · '+REL_UI[0]+' '+rows.filter(a=>isUnknown(a.rel_clinical)).length+' 篇 · '+REL_UI[1]+' '+rows.filter(a=>isUnknown(a.rel_education)).length+' 篇';
+    // 質性研究沒有初篩分數。設了門檻時明講有幾篇沒列入，一按就能一起看，不讓它們默默消失
+    let nq=0;if(state.quality){skipQuality=true;nq=D_DATA.filter(a=>a.na==='質性研究'&&(!onlySaved||saved.has(String(a.pmid)))&&match(a)).length;skipQuality=false}
+    const qn=$('#qual-note');qn.hidden=!nq;if(nq){qn.innerHTML=(state.withQual?'已一起列出 '+nq.toLocaleString('en-US')+' 篇質性研究（不適用初篩分數）。':'另有 '+nq.toLocaleString('en-US')+' 篇質性研究符合其他條件，但不適用初篩分數，沒有列入。')+' <button type="button">'+(state.withQual?'不要列入':'一起顯示')+'</button>';qn.querySelector('button').onclick=()=>{state.withQual=!state.withQual;render()}}
     const list=$('#list');
     if(!rows.length){
       list.innerHTML=onlySaved?'<div class="empty"><b>目前沒有符合條件的收藏</b>在搜尋結果點「收藏」，或調整領域與篩選條件。</div>':'<div class="empty"><b>沒有符合的文獻</b>試著放寬篩選條件，或移除上方的已選條件。</div>';
@@ -756,7 +771,7 @@ function peek(a){
     }
     let offset=0;list.replaceChildren();function batch(){const html=rows.slice(offset,offset+30).map(a=>{
       const topics=a.topics.slice(0,3).map(t=>'<span class="tag topic">'+esc(t)+'</span>').join('');
-      const flag=a.review?'<span class="qflag">待複核</span>':'';
+      const flag=a.retracted?'<span class="qflag" style="background:#fde7e5;color:#8a1c13">已撤稿</span>':a.review?'<span class="qflag">待複核</span>':'';
       const [primary,secondary]=titles(a);
       return '<article class="card" data-pmid="'+esc(a.pmid)+'">'+
         '<div class="cmeta"><span class="tag design">'+esc(a.design_label)+'</span>'+topics+'</div>'+
@@ -765,8 +780,8 @@ function peek(a){
         '<p class="cjournal">'+esc(a.journal)+(a.year?' · '+esc(a.year):'')+'</p>'+
         
         peek(a)+
-        '<div class="card-bottom"><div class="crel">'+qdots(a.quality)+relBar(a.rel_clinical,'c',a)+
-        relBar(a.rel_education,'e',a)+(a.sample_size?' <span>n='+esc(a.sample_size)+'</span>':'')+'</div>'+
+        '<div class="card-bottom"><div class="crel">'+qdots(a)+relBar(a.rel_clinical,'c',a)+
+        relBar(a.rel_education,'e',a)+(a.sample_size?' <span>n='+esc(a.sample_size)+'</span>':a.planned_n?' <span>預定 n='+esc(a.planned_n)+'</span>':'')+'</div>'+
         '<div class="card-actions">'+extras(a)+(/^\d+$/.test(''+a.pmid)?'<a class="pubmed" href="https://pubmed.ncbi.nlm.nih.gov/'+encodeURIComponent(a.pmid)+'/" target="_blank" rel="noopener noreferrer">PubMed ↗</a>':(a.doi?'<a class="pubmed" href="https://doi.org/'+esc(a.doi)+'" target="_blank" rel="noopener noreferrer">DOI ↗</a>':''))+
         '<button class="view-analysis" aria-haspopup="dialog">查看分析 <span aria-hidden="true">→</span></button></div></div></article>';
     }).join('');
@@ -801,7 +816,7 @@ batch();list.onclick=e=>{const b=e.target.closest('.view-analysis,.read-title');
       '<div class="djournal">'+esc(a.journal)+(a.year?'　·　'+a.year:'')+'</div>'+
       '<div class="dsection"><div class="dh">研究設計</div>'+
       '<div class="drow"><div class="dk">設計</div><div class="dv">'+esc(a.design_label)+
-      qdotsInline(a.quality)+'</div></div>'+
+      qdotsInline(a)+'</div></div>'+(a.planned_design?row('預定設計',a.planned_design):'')+
       (a.design_evidence?'<div class="dquote">'+esc(a.design_evidence)+'</div>':'')+
       (a.quality_rationale?'<div class="drow" style="margin-top:8px"><div class="dk">評分理由</div><div class="dv">'+esc(a.quality_rationale)+'</div></div>':'')+
       '</div>'+
@@ -811,15 +826,17 @@ batch();list.onclick=e=>{const b=e.target.closest('.view-analysis,.read-title');
       '<div class="drow"><div class="dk">'+REL(a)[1]+'相關</div><div class="dv">'+relBarBig(a.rel_education,'e',a)+'</div></div>'+
       '</div>'+
       '<div class="dsection"><div class="dh">族群</div>'+
-      row('樣本數',a.sample_size!=null?'n = '+a.sample_size:'未判定',true)+
+      (a.design==='study_protocol'?row('預定人數',a.planned_n!=null?'n = '+a.planned_n:'未判定',true):row('樣本數',a.sample_size!=null?'n = '+a.sample_size:'未判定',true))+
       row('年齡層',a.age_group||'未判定')+
       row('場域',a.setting||'未判定')+
       row('國家',a.country||'未判定')+
       '</div>'+
       '<div class="dsection"><div class="dh">結果</div>'+
-      row('主要結局',a.primary_outcome||'未判定')+
-      (a.effect_size?row('效果量',a.effect_size,true):'')+
-      (findHtml?'<div class="dh" style="margin-top:12px;color:var(--ink3)">關鍵數據</div>'+findHtml:'')+
+      (a.retracted?RETRACT:'')+(a.design==='study_protocol'?'<p class="plan" style="margin:0 0 12px"><b>'+NOTE_PLAN+'</b>以下是預定要做的事，不是研究發現。</p>':'')+
+      row(a.design==='study_protocol'?'預定主要結果':'主要結果',a.primary_outcome||'未判定')+
+      (a.assumption?row('設計假設',a.assumption+'（估算樣本數用，不是結果）'):'')+
+      (a.effect_size?row('效應量',a.effect_size,true):'')+
+      (findHtml?'<div class="dh" style="margin-top:12px;color:var(--ink3)">'+(a.design==='study_protocol'?'計畫重點':'關鍵數據')+'</div>'+findHtml:'')+
       '</div>'+
       (a.methods&&a.methods.length?'<div class="dsection"><div class="dh">統計方法</div>'+
       '<div>'+a.methods.map(m=>'<span class="dtag">'+esc(m)+'</span>').join('')+'</div></div>':'')+
@@ -829,12 +846,12 @@ batch();list.onclick=e=>{const b=e.target.closest('.view-analysis,.read-title');
     $('#dclose').onclick=closeDetail;
     document.querySelectorAll('.card').forEach(c=>c.classList.toggle('selected',c.dataset.pmid===String(pmid)));
     const result=[...$('#detail').querySelectorAll('.dsection')].find(el=>el.querySelector('.dh')?.textContent==='結果');
-if(result){result.classList.add('results');result.querySelector('.dh').textContent='研究結果';$('#detail .djournal').after(result);const note=document.createElement('p');note.className='quality-note';note.textContent='AI 依摘要整理，請以原文為準。非臨床決策依據。';result.before(note)}
+if(result){result.classList.add('results');result.querySelector('.dh').textContent=a.design==='study_protocol'?'研究計畫':'研究結果';$('#detail .djournal').after(result);const note=document.createElement('p');note.className='quality-note';note.textContent='AI 依摘要整理，請以原文為準。非臨床決策依據。';result.before(note)}
 $('#detail .dpmid').insertAdjacentHTML('afterend',extras(a));syncTools();$('#detail').showModal();
     $('#detail').scrollTop=0;
   }
   function row(k,v,mono){return '<div class="drow"><div class="dk">'+k+'</div><div class="dv'+(mono?' mono':'')+'">'+esc(isUnknown(v)?'未判定':v)+'</div></div>';}
-  function qdotsInline(n){return qdots(n)+' <button class="score-help-text">評分說明</button>';}
+  function qdotsInline(a){return qdots(a)+' <button class="score-help-text">評分說明</button>';}
   function relBarBig(n,cls,a){return relBar(n,cls,a);}
   function closeDetail(){$('#detail').close();}
   $('#detail').addEventListener('close',()=>document.querySelectorAll('.card.selected').forEach(c=>c.classList.remove('selected')));

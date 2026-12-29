@@ -151,7 +151,7 @@ html{scroll-padding-top:56px}section,#evidence{scroll-margin-top:8px}
 </style></head>
 <body class="C">
 <header><div class="brand"><span class="logo">PULSE</span><span class="brand-name">院前實證知識庫</span></div>
-<nav aria-label="主選單"><a id="nav-search" href="index.html">查文獻</a><a href="stats.html" aria-current="page">趨勢與統計</a></nav></header>
+<nav aria-label="主選單"><a id="nav-search" href="index.html">查文獻</a><a href="stats.html" aria-current="page">趨勢與統計</a><a id="nav-methods" href="methods.html">方法與限制</a></nav></header>
 <main>
 <h1>趨勢與統計</h1><p class="lead" id="lead"></p>
 <div class="seg" role="group" aria-label="文獻領域" id="dom"><button type="button" data-v="ems">院前救護</button><button type="button" data-v="fire">消防</button></div>
@@ -195,13 +195,13 @@ function worldHTML(S){const W=WORLD_MAP,N=new Map(S.nations),B=S.nations[0][1]>5
  const [tx,ty]=W.tw,tw=N.get("台灣")||0;
  return `<svg class="world" viewBox="0 0 ${W.w} ${W.h}" role="img" aria-label="各國文獻篇數地圖，前三名為 ${S.nations.slice(0,3).map(n=>n[0]+" "+n[1]+" 篇").join("、")}">${W.shapes.map(s=>`<path d="${s[1]}" ${at(s[0])}/>`).join("")}${W.points.filter(p=>N.get(p[0])).map(p=>`<circle cx="${p[1]}" cy="${p[2]}" r="4" ${at(p[0])}/>`).join("")}<path class="lead-line" style="stroke:var(--ink)" d="M${tx+4} ${ty}L${tx+44} ${ty+14}"/><text x="${tx+48}" y="${ty+20}">台灣 ${tw} 篇</text></svg><div class="key">篇數 ${RAMP.map((c,i)=>`<span><i style="background:${c}"></i>${i<4?B[i]+"–"+(B[i+1]-1):B[i]+" 以上"}</span>`).join("")}<span><i style="background:#E3E9EF"></i>沒有收錄</span></div>`;}
 function mustHTML(S){const L=S.must.filter(a=>!mustTopic||a.t.includes(mustTopic));
- return `<ol class="must">`+L.slice(0,mustN).map(a=>`<li><a class="t" href="${esc(link({pmid:a.p}))}">${esc(a.z||a.e)}</a>${a.z?`<p class="en">${esc(a.e)}</p>`:""}<p class="m"><span class="badge">${esc(a.d)}</span>品質 <span class="dots" role="img" aria-label="${a.q} 分，滿分 5 分">${"●".repeat(a.q)}<s>${"●".repeat(5-a.q)}</s></span>　${esc(a.j)} · ${esc(a.m)} 收錄</p></li>`).join("")+"</ol>"+(L.length>mustN?`<button class="more" id="more" type="button">再看 10 篇（還有 ${f(L.length-mustN)} 篇）</button>`:"");}
+ return `<ol class="must">`+L.slice(0,mustN).map(a=>`<li><a class="t" href="${esc(link({pmid:a.p}))}">${esc(a.z||a.e)}</a>${a.z?`<p class="en">${esc(a.e)}</p>`:""}<p class="m"><span class="badge">${esc(a.d)}</span>初篩 <span class="dots" role="img" aria-label="${a.q} 分，滿分 5 分">${"●".repeat(a.q)}<s>${"●".repeat(5-a.q)}</s></span>　${esc(a.j)} · ${esc(a.m)} 收錄</p></li>`).join("")+"</ol>"+(L.length>mustN?`<button class="more" id="more" type="button">再看 10 篇（還有 ${f(L.length-mustN)} 篇）</button>`:"");}
 function redesign(S){
 const $=s=>document.querySelector(s), el=(tag,c,html)=>{const x=document.createElement(tag);x.className=c;x.innerHTML=html;return x};
 const [topics,words,map,nations,pyr,month,must,journals]=[...app.querySelectorAll("section")].reduce((a,x,i)=>{if(!S.terms.length&&i===1)a.push(null);a.push(x);return a},[]);
 if(!$('.hero')){const hero=el('div','hero','');$('main').prepend(hero);hero.append($('h1'),$('#lead'),$('#dom'))}
 $('h1').textContent='研究趨勢與統計';
-$('#lead').textContent='資料來源：PubMed、CINAHL · 涵蓋 '+S.coverage_start+' ～ '+S.generated.replaceAll('-','/');
+$('#lead').textContent='資料來源：PubMed · 涵蓋 '+S.coverage_start+' ～ '+S.generated.replaceAll('-','/');
 const labels=['收錄文獻','隨機對照試驗','優先閱讀','來自台灣'];
 const paths=['M4 3h12l4 4v14H4Z M8 10h8 M8 15h8','M8 3h8 M10 3v7L4 20h16l-6-10V3 M8 14h8','M5 3h14v18l-7-5-7 5Z','M12 22Q3 13 4 9a8 8 0 1 1 16 0q0 5-8 13 M15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0'];
 app.querySelectorAll('.kpi span').forEach((x,i)=>{x.textContent=labels[i]+'（篇）';x.insertAdjacentHTML('afterend','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="'+paths[i]+'"/></svg>')});
@@ -230,7 +230,7 @@ a.rank:hover,a.rank:focus-visible{background:#eaf2ff}
 a:focus-visible{outline:2px solid #123972;outline-offset:-2px}
 button[aria-disabled=true]{cursor:default}
 @media(max-width:760px){a.rank{font-size:14px}}
-</style><div class=box><p id=guide></p><div class=tools><div class=seg id=view></div><div id=metric class=seg></div></div><div id=content></div></div><footer>比例以該主題全部文獻為分母。表中未列出非原始研究及無法判定研究設計的文章，因此比例加總可能不到 100%。一篇文獻可屬於多個主題。<br>斜線與 0 表示本資料庫目前未收錄，不代表沒人做過，也不能據此判斷是否值得研究。</footer>`;
+</style><div class=box><p id=guide></p><div class=tools><div class=seg id=view></div><div id=metric class=seg></div></div><div id=content></div></div><footer>比例以該主題全部文獻為分母。表中未列出研究計畫書、非原始研究及無法判定研究設計的文章，因此比例加總可能不到 100%。一篇文獻可屬於多個主題。<br>斜線與 0 表示本資料庫目前未收錄，不代表沒人做過，也不能據此判斷是否值得研究。</footer>`;
 root.addEventListener('focusin',focusTip);
 root.addEventListener('focusout',hide);
 const $=id=>root.getElementById(id),align=()=>map.scrollIntoView({block:'start',behavior:'instant'});
@@ -336,13 +336,13 @@ function draw(){
  const top=S.nations.slice(0,10),T=top.some(n=>n[0]==="台灣")||!S.taiwan?top:top.slice(0,9).concat([["台灣",S.taiwan]]);
  const heatKey=`<div class="key"><span><i style="background:#1D4ED8"></i>成長明顯高於平均（${sg(avg)}）</span><span><i style="background:#BFD2FB"></i>持平或小幅成長</span><span><i style="background:#C6D0DA"></i>減少</span>${S.topics.some(t=>t.w[0]<S.min_base)?'<span><i style="background:#E3E9EF"></i>篇數少，不比較</span>':""}</div>`;
  app.innerHTML=`<div class="kpis"><div class="kpi"><b data-c="${S.total}">${f(S.total)}</b><span>篇文獻</span></div><div class="kpi"><b data-c="${S.rct}">${f(S.rct)}</b><span>篇隨機對照試驗</span></div><div class="kpi"><b data-c="${S.must.length}">${f(S.must.length)}</b><span>篇優先閱讀</span></div><div class="kpi"><b data-c="${S.taiwan}">${f(S.taiwan)}</b><span>篇來自台灣</span></div></div>
- <section class="rv"><h2>大家在研究什麼、什麼正在變熱</h2><p class="sub">面積越大，文獻越多。顏色越藍，代表${S.windows[1]}比前一年同期成長越多。</p><div class="panel"><div class="tree" id="tree"></div><p class="note" id="rest"></p>${heatKey}</div><p class="note">一篇文獻可屬於多個主題，加總可能超過總篇數。歸在「其他」的 ${f(S.other_n)} 篇未列入。只有兩年資料，還不算長期趨勢。</p></section>
+ <section class="rv"><h2>大家在研究什麼、什麼正在變熱</h2><p class="sub">面積越大，文獻越多。顏色越藍，代表${S.windows[1]}比前一年同期成長越多。</p><div class="panel"><div class="tree" id="tree"></div><p class="note" id="rest"></p>${heatKey}</div><p class="note">一篇文獻可屬於多個主題，加總可能超過總篇數。歸在「其他」的 ${f(S.other_n)} 篇未列入。增減只比較兩年同期，還不算長期趨勢。</p></section>
  ${S.terms.length?`<section class="rv"><h2>標題裡的熱門關鍵字</h2><p class="sub">圓圈越大，提到的文章越多。數字是同期成長率。</p><div class="panel"></div></section>`:""}
  <section id="evidence"><h2>證據地圖</h2><div id="heatmap"></div></section>
  <section class="rv"><h2>哪些國家在做研究</h2><p class="sub">顏色越深，文獻越多。約 ${Math.round((S.total-known-st["多國／國際"])/S.total*100)}% 的文獻從摘要看不出國家，另有 ${Math.round(st["多國／國際"]/S.total*100)}% 是多國研究，都沒有畫進地圖。地圖外形：Natural Earth。</p><div class="panel mapbox"><div>${worldHTML(S)}</div><div class="bars">${T.map(n=>bar(n[0],n[1],S.nations[0][1],link({nation:n[0]}))).join("")}</div></div></section>
- <div class="two"><section class="rv"><h2>證據強度的形狀</h2><p class="sub">越上層，證據等級通常越高；越寬，文獻越多。</p><div class="panel">${pyrHTML(S)}</div><p class="note">模擬研究 ${f(S.designs[S.groups.findIndex(g=>g.keys.includes("simulation_study"))])} 篇、質性研究 ${f(S.designs[S.groups.findIndex(g=>g.keys.includes("qualitative"))])} 篇不適用這個分層。</p></section>
+ <div class="two"><section class="rv"><h2>證據強度的形狀</h2><p class="sub">越上層，證據等級通常越高；越寬，文獻越多。</p><div class="panel">${pyrHTML(S)}</div><p class="note">模擬研究 ${f(S.designs[S.groups.findIndex(g=>g.keys.includes("simulation_study"))])} 篇、質性研究 ${f(S.designs[S.groups.findIndex(g=>g.keys.includes("qualitative"))])} 篇、範疇回顧 ${f(S.designs[S.groups.findIndex(g=>g.keys.includes("scoping_review"))]||0)} 篇不適用這個分層，研究計畫書也沒有列入。</p></section>
  <section class="rv"><h2>每月收錄篇數</h2><p class="sub">灰色月份改為每週抓取，PubMed 的主題標記較晚補上，所以偏少，不能和藍色直接比。</p><div class="panel">${monthsHTML(S)}</div></section></div>
- <section><h2>優先閱讀清單</h2><div class="row-tools"><p class="sub">${rel}相關 3 分、品質 4 分以上，最新的在前。分數由 AI 只讀摘要給出，請以原文為準，不作為臨床決策依據。</p><select id="mt" aria-label="依主題篩選"><option value="">全部主題（${S.must.length}）</option>${S.topics.map(t=>{const n=S.must.filter(a=>a.t.includes(t.t)).length;return n?`<option value="${esc(t.t)}">${esc(t.t)}（${n}）</option>`:"";}).join("")}</select></div><div id="must">${mustHTML(S)}</div></section>
+ <section><h2>優先閱讀清單</h2><div class="row-tools"><p class="sub">${rel}相關 3 分、初篩 4 分以上，最新的在前。分數由 AI 只讀摘要給出，未經人工核對，請以原文為準，不作為臨床決策依據。</p><select id="mt" aria-label="依主題篩選"><option value="">全部主題（${S.must.length}）</option>${S.topics.map(t=>{const n=S.must.filter(a=>a.t.includes(t.t)).length;return n?`<option value="${esc(t.t)}">${esc(t.t)}（${n}）</option>`:"";}).join("")}</select></div><div id="must">${mustHTML(S)}</div></section>
  <section class="rv"><h2>最常出現的期刊</h2><p class="sub">想追蹤新文獻或找投稿方向時可以參考。</p><div class="panel"><div class="bars wide">${S.journals.map(j=>`<div class="bar"><span>${esc(j[0])}</span><span class="tr"><i class="fill" style="width:${j[1]/S.journals[0][1]*100}%"></i></span><span class="v">${f(j[1])}</span></div>`).join("")}</div></div></section>
  <div class="footnote">歡迎瀏覽、分享連結與註明來源引用；整批轉載或商業使用，請先來信詢問。</div>`;
  const bindMore=()=>{const m=document.getElementById("more");if(m)m.onclick=()=>{const at=mustN;mustN+=10;re();document.querySelectorAll(".must a.t")[at]?.focus();};};
