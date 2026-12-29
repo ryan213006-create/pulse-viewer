@@ -201,7 +201,7 @@ const $=s=>document.querySelector(s), el=(tag,c,html)=>{const x=document.createE
 const [topics,words,map,nations,pyr,month,must,journals]=[...app.querySelectorAll("section")].reduce((a,x,i)=>{if(!S.terms.length&&i===1)a.push(null);a.push(x);return a},[]);
 if(!$('.hero')){const hero=el('div','hero','');$('main').prepend(hero);hero.append($('h1'),$('#lead'),$('#dom'))}
 $('h1').textContent='研究趨勢與統計';
-$('#lead').textContent='資料來源：PubMed、CINAHL · 涵蓋 '+S.coverage_start+' ～ '+S.last_added.replaceAll('-','/');
+$('#lead').textContent='資料來源：PubMed、CINAHL · 涵蓋 '+S.coverage_start+' ～ '+S.generated.replaceAll('-','/');
 const labels=['收錄文獻','隨機對照試驗','優先閱讀','來自台灣'];
 const paths=['M4 3h12l4 4v14H4Z M8 10h8 M8 15h8','M8 3h8 M10 3v7L4 20h16l-6-10V3 M8 14h8','M5 3h14v18l-7-5-7 5Z','M12 22Q3 13 4 9a8 8 0 1 1 16 0q0 5-8 13 M15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0'];
 app.querySelectorAll('.kpi span').forEach((x,i)=>{x.textContent=labels[i]+'（篇）';x.insertAdjacentHTML('afterend','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="'+paths[i]+'"/></svg>')});
@@ -331,7 +331,7 @@ function draw(){
  const S=ALL[dom],fire=dom==="fire",rel=fire?"實務":"臨床",avg=(S.win_total[1]/S.win_total[0]-1)*100;
  document.querySelectorAll("#dom button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===dom));
  document.getElementById("nav-search").href="index.html#"+dom;document.getElementById("about-link").href="index.html?about=terms#"+dom;
- document.getElementById("lead").textContent=`收錄 ${S.coverage_start} 至 ${S.last_added.replace(/-/g,"/")} 上架的文獻。圖上的色塊、圓圈和國家都可以點，會列出那些文章。`;
+ document.getElementById("lead").textContent=`收錄 ${S.coverage_start} 至 ${S.generated.replace(/-/g,"/")} 上架的文獻。圖上的色塊、圓圈和國家都可以點，會列出那些文章。`;
  const st=S.nation_status,known=S.total-st["多國／國際"]-st["未說明"]-st["AI推測（未採用）"]-st["無法歸類"];
  const top=S.nations.slice(0,10),T=top.some(n=>n[0]==="台灣")||!S.taiwan?top:top.slice(0,9).concat([["台灣",S.taiwan]]);
  const heatKey=`<div class="key"><span><i style="background:#1D4ED8"></i>成長明顯高於平均（${sg(avg)}）</span><span><i style="background:#BFD2FB"></i>持平或小幅成長</span><span><i style="background:#C6D0DA"></i>減少</span>${S.topics.some(t=>t.w[0]<S.min_base)?'<span><i style="background:#E3E9EF"></i>篇數少，不比較</span>':""}</div>`;
