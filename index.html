@@ -215,7 +215,7 @@ header{padding:12px max(4%,calc((100% - 1230px)/2));gap:14px}.stamp{font-size:13
 /* 呈現規則（2026-12-29）：計畫書、撤稿、不適用分數 */
 .plan{margin:10px 0 0;padding:9px 12px;border-left:3px solid #7a5a12;background:#fff8e6;color:#5b430d;font-size:14px;line-height:1.6;border-radius:0 8px 8px 0}
 .retract{margin:10px 0 0;padding:9px 12px;border-left:3px solid #b42318;background:#fef1f0;color:#8a1c13;font-size:14px;line-height:1.6;border-radius:0 8px 8px 0}.retract b{display:inline}
-.score.na{color:var(--ink3)}.list-note{margin:10px 0 12px;clear:both;padding:10px 14px;background:#eaf1ff;border-radius:10px;font-size:14px;color:#17396f}.list-note button{border:0;background:none;color:var(--signal);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:32px;cursor:pointer}
+.score.na{color:var(--ink3)}.loading-note{color:var(--ink2);font-size:15px;padding:10px 0;margin:0}.loading-note button{margin-top:10px;min-height:44px;padding:0 18px;border:1px solid var(--signal);border-radius:10px;background:#fff;color:var(--signal);font:inherit;font-weight:700;cursor:pointer}.list-note{margin:10px 0 12px;clear:both;padding:10px 14px;background:#eaf1ff;border-radius:10px;font-size:14px;color:#17396f}.list-note button{border:0;background:none;color:var(--signal);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:32px;cursor:pointer}
 @media(max-width:820px){.list-note button{padding:12px 6px;margin:-12px -6px;position:relative}.site-nav{gap:14px}.site-nav a{font-size:14px;white-space:nowrap}header .brand-name,header .pulse-line{display:none!important}header .brand{flex:0 0 auto}}
 </style></head>
 <body class="is-loading">
@@ -381,18 +381,53 @@ header{padding:12px max(4%,calc((100% - 1230px)/2));gap:14px}.stamp{font-size:13
 <div class="overlay" id="overlay"></div>
 <dialog class="detail" id="detail" aria-labelledby="detail-title"></dialog>
 
-<script src="pulse_data.js"></script>
-<script src="pulse_data_fire.js"></script>
+<script src="pulse_list.js"></script>
+<script src="pulse_list_fire.js"></script>
 <script>
-if (typeof PULSE_DATA === "undefined" || typeof PULSE_META === "undefined") {
+if (typeof PULSE_LIST === "undefined" || typeof PULSE_META === "undefined") {
   document.getElementById("list").innerHTML =
-    '<div class="empty"><b>資料載入中或載入失敗</b>請確認 pulse_data.js 與本頁在同一資料夾，然後重新整理。</div>';
-  throw new Error("PULSE_DATA not loaded");
+    '<div class="empty"><b>資料載入中或載入失敗</b>請重新整理頁面再試一次。</div>';
+  throw new Error("PULSE_LIST not loaded");
 }
+// ── 網站瘦身（2026-12-29）：打開時只載「清單」，點開某篇才載「詳情」。
+// 資料由 prehospital-lit 的 pipeline/slim.py 產生，欄位要兩邊一起改。
+function unpack(L, meta) {
+  const D = L.dic, S = i => k => L[k] && L[k][i];
+  return L.pmid.map((id, i) => {
+    const a = { pmid: String(id), detail: meta.detail, peek: L.peek[i] === "1" }, sp = S(i);
+    for (const k of ["title", "title_zh", "year", "quality", "rel_clinical", "rel_education", "review", "added"]) a[k] = L[k][i];
+    for (const k of ["journal", "design", "doctype", "na"]) a[k] = D[k][L[k][i]];
+    for (const k of ["topics", "nations"]) a[k] = L[k][i].map(n => D[k][n]);
+    for (const k of ["sample_size", "planned_n", "retracted"]) if (sp(k) != null) a[k] = sp(k);
+    a.design_label = sp("design_label") || (a.doctype ? a.doctype + "（非原始研究）" : meta.design_label[a.design] || a.design);
+    return a;
+  });
+}
+const DETAILS = {}, LOADING = {};
+let inbox = null;
+function PULSE_DETAIL(x) { inbox = x; }
+// 載入一篇的分析內容並補進 a。同一包只抓一次；失敗後再點可以重試。
+function need(a) {
+  if (a.full) return Promise.resolve(a);
+  const d = a.detail, chunk = /^\d+$/.test(a.pmid) ? Math.floor(Number(a.pmid) / d.step) : "x", url = "pulse_detail/" + d.dir + "/" + chunk + ".js?v=" + d.v;
+  LOADING[url] = LOADING[url] || new Promise((ok, no) => {
+    const s = document.createElement("script"), t = setTimeout(() => fail(), 30000);
+    const fail = () => { clearTimeout(t); delete LOADING[url]; s.remove(); no(new Error("detail")); };
+    s.onload = () => { if (!inbox) return fail(); clearTimeout(t); DETAILS[url] = inbox; inbox = null; s.remove(); ok(); };
+    s.onerror = fail; s.src = url; document.head.append(s);
+  });
+  return LOADING[url].then(() => {
+    const x = DETAILS[url][a.pmid];
+    if (!x) throw new Error("missing");
+    return Object.assign(a, x, { full: true });
+  });
+}
+const PULSE_DATA = unpack(PULSE_LIST, PULSE_META);
 // ── 領域切換（2026-12-04）：全部／院前救護／消防 ──────────────────────────
-// 消防資料（pulse_data_fire.js）是選配：載不到就只有院前，切換鈕不出現，頁面與原本相同。
+// 消防資料（pulse_list_fire.js）是選配：載不到就只有院前，切換鈕不出現，頁面與原本相同。
 // 切換時記住選擇並重新載入頁面——篩選鈕、統計、排序都是載入時依資料建立的，重載最單純可靠。
-const HAS_FIRE = typeof PULSE_FIRE_DATA !== "undefined" && typeof PULSE_FIRE_META !== "undefined";
+const HAS_FIRE = typeof PULSE_FIRE_LIST !== "undefined" && typeof PULSE_FIRE_META !== "undefined";
+const PULSE_FIRE_DATA = HAS_FIRE ? unpack(PULSE_FIRE_LIST, PULSE_FIRE_META) : [];
 let DOMAIN = "ems";
 try { DOMAIN = (location.hash || "").slice(1) || localStorage.getItem("pulse-domain") || "ems"; } catch (e) {}
 if (!HAS_FIRE || !["all", "ems", "fire"].includes(DOMAIN)) DOMAIN = "ems";
@@ -750,17 +785,29 @@ $('#openCompare').onclick=()=>{
  const papers=pairs.map(k=>records.get(k)),fields=[
  ['文獻',(a)=>titles(a)[0]],['出處',a=>[a.journal,a.year].filter(Boolean).join(' · ')],['研究設計',a=>a.design_label],
  ['樣本數',a=>a.planned_n?'預定 '+a.planned_n+'（計畫）':a.sample_size],['研究場域',a=>a.setting],['主要結果',a=>a.primary_outcome],['效應量',a=>a.design==='study_protocol'?'尚無結果（研究計畫）'+(a.assumption?'。設計假設：'+a.assumption:''):a.effect_size],['關鍵數據',a=>a.key_findings?.join('\n')],['初篩分數',a=>!isUnknown(a.quality)?a.quality+' / 5':a.na?'不適用（'+a.na+'）':'未判定'],['評分理由',a=>a.quality_rationale],['限制與偏誤',a=>Object.values(a.limitations||{}).filter(Boolean).join('\n')]];
- $('#compBody').innerHTML=fields.map(([name,get])=>'<section><h3>'+name+'</h3><div>'+papers.map((a,i)=>'<p><b>'+('AB'[i])+'</b>'+esc(get(a)||'未提供')+'</p>').join('')+'</div></section>').join('');
- $('#compare').showModal();$('#compare').scrollTop=0
+ const wanted=pairs.join();
+ $('#compBody').innerHTML='<p class="loading-note" role="status">正在載入分析…</p>';
+ $('#compare').showModal();$('#compare').scrollTop=0;
+ Promise.all(papers.map(need)).then(()=>{if(pairs.join()!==wanted)return;
+ $('#compBody').innerHTML=fields.map(([name,get])=>'<section><h3>'+name+'</h3><div>'+papers.map((a,i)=>'<p><b>'+('AB'[i])+'</b>'+esc(get(a)||'未提供')+'</p>').join('')+'</div></section>').join('')}).catch(()=>{$('#compBody').innerHTML='<p class="loading-note" role="alert">'+LOAD_FAIL+'</p>'})
 };
+const LOAD_FAIL='分析內容載入失敗，請檢查網路後再試一次。';
 $('#exitCompare').onclick=()=>$('#compare').close();
 function extras(a){return '<div class="tools2"><button data-pair="'+esc(a.pmid)+'"></button><button data-save="'+esc(a.pmid)+'"></button></div>'}
 function peek(a){
  if(a.retracted)return RETRACT;
  if(a.design==='study_protocol')return '<p class="plan"><b>'+NOTE_PLAN+'</b>'+(a.planned_n?'預定樣本數 '+esc(a.planned_n)+'。':'')+'</p>';
- const data=[['主要結果',a.primary_outcome],['效應量',a.effect_size],['關鍵數據',a.key_findings?.[0]]].filter(x=>x[1]);
- return data.length?'<details class="peek"><summary>結果速覽</summary>'+data.map(([k,v])=>'<p><strong>'+k+'</strong>'+esc(v)+'</p>').join('')+'<small>僅節錄摘要分析，研究方法與限制請見「查看分析」。</small></details>':''
+ return a.peek?'<details class="peek"><summary>結果速覽</summary><div class="peek-body"><p class="loading-note">正在載入…</p></div></details>':''
 }
+function fillPeek(box){
+ const a=records.get(box.closest('.card').dataset.pmid),body=box.querySelector('.peek-body');
+ if(!a||body.dataset.done)return;
+ need(a).then(()=>{
+ const data=[['主要結果',a.primary_outcome],['效應量',a.effect_size],['關鍵數據',a.key_findings?.[0]]].filter(x=>x[1]);
+ body.innerHTML=data.map(([k,v])=>'<p><strong>'+k+'</strong>'+esc(v)+'</p>').join('')+'<small>僅節錄摘要分析，研究方法與限制請見「查看分析」。</small>';body.dataset.done=1
+ }).catch(()=>{body.innerHTML='<p class="loading-note" role="alert">載入失敗，請收合後再打開一次。</p>'})
+}
+$('#list').addEventListener('toggle',e=>{if(e.target.matches?.('.peek')&&e.target.open)fillPeek(e.target)},true);
 
 
   function render(){
@@ -810,8 +857,24 @@ batch();list.onclick=e=>{const b=e.target.closest('.view-analysis,.read-title');
     $('#foot').textContent='歡迎瀏覽、分享連結與註明來源引用；整批轉載或商業使用，請先來信詢問。';
   }
 
+  let wantDetail='';
   function openDetail(pmid){
-    const a=D_DATA.find(x=>''+x.pmid===''+pmid); if(!a) return;
+    const a=records.get(String(pmid)); if(!a) return;
+    wantDetail=a.pmid;
+    if(a.full){showDetail(a);return;}
+    const box=$('#detail'),wait=msg=>{
+      box.innerHTML='<button class="dclose" id="dclose" aria-label="關閉文獻分析">✕</button><div class="dpmid">PMID '+esc(a.pmid)+'</div><h2 class="dtitle" id="detail-title" style="margin-right:56px">'+esc(titles(a)[0])+'</h2>'+msg;
+      $('#dclose').onclick=closeDetail;if(!box.open)box.showModal();box.scrollTop=0;
+    };
+    wait('<p class="loading-note" role="status">正在載入分析…</p>');
+    need(a).then(()=>{if(box.open&&wantDetail===a.pmid)showDetail(a);}).catch(()=>{
+      if(!box.open||wantDetail!==a.pmid)return;
+      wait('<p class="loading-note" role="alert">'+LOAD_FAIL+'<br><button type="button" id="retry-detail">再試一次</button></p>');
+      $('#retry-detail').onclick=()=>openDetail(a.pmid);
+    });
+  }
+  function showDetail(a){
+    const pmid=a.pmid;
     const [primary,secondary]=titles(a);
     const lim=a.limitations||{};
     const limMap={selection_bias:'選擇偏誤',confounding:'干擾因子',missing_data:'資料缺失',other:'其他限制'};
@@ -863,7 +926,7 @@ batch();list.onclick=e=>{const b=e.target.closest('.view-analysis,.read-title');
     document.querySelectorAll('.card').forEach(c=>c.classList.toggle('selected',c.dataset.pmid===String(pmid)));
     const result=[...$('#detail').querySelectorAll('.dsection')].find(el=>el.querySelector('.dh')?.textContent==='結果');
 if(result){result.classList.add('results');result.querySelector('.dh').textContent=a.design==='study_protocol'?'研究計畫':'研究結果';$('#detail .djournal').after(result);const note=document.createElement('p');note.className='quality-note';note.textContent='AI 依摘要整理，請以原文為準。非臨床決策依據。';result.before(note)}
-$('#detail .dpmid').insertAdjacentHTML('afterend',extras(a));syncTools();$('#detail').showModal();
+$('#detail .dpmid').insertAdjacentHTML('afterend',extras(a));syncTools();if(!$('#detail').open)$('#detail').showModal();else $('#dclose').focus({preventScroll:true});
     $('#detail').scrollTop=0;
   }
   function row(k,v,mono){return '<div class="drow"><div class="dk">'+k+'</div><div class="dv'+(mono?' mono':'')+'">'+esc(isUnknown(v)?'未判定':v)+'</div></div>';}
