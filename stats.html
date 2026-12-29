@@ -294,10 +294,10 @@ if(topTerm)highlight('增幅最大的關鍵字',topTerm,true,()=>go(words));
 else highlight('台灣研究',{t:'台灣收錄文獻',n:S.taiwan},false,()=>go(nations));
 quick.insertAdjacentHTML('beforeend','<p class="note">僅比較兩年同期，不能視為長期趨勢。'+S.windows[0]+'少於 '+S.min_base+' 篇的項目不比較增幅。</p>');
 jump.innerHTML='';{const back=el('button','backTop','↑');back.setAttribute('aria-label','回到頂端');back.onclick=()=>window.scrollTo({top:0,behavior:still?'instant':'smooth'});jump.append(back)}
-const jumps=[['主題',topics],['證據地圖',map],['優先閱讀',must],['國家',nations],['證據層級',pyr]];
+const jumps=[['主題',topics],['證據地圖',map],['優先閱讀',must],['國家',nations],['研究設計',pyr]];
 jumps.forEach(([name,x],i)=>{const b=el('button','',name);b.onclick=()=>go(x);jump.append(b)});
-map.after(must);pyr.querySelector('h2').textContent='研究設計與證據層級';
-pyr.querySelector('.sub').textContent='越寬代表篇數越多。分層只供概覽，單篇研究的可信度仍要看研究方法與品質。';
+map.after(must);pyr.querySelector('h2').textContent='研究設計的分布';
+pyr.querySelector('.sub').textContent='越寬代表篇數越多。這裡只看研究設計，不代表單篇研究可不可信。';
 h.textContent='哪些主題研究最多？';map.querySelector('h2').textContent='證據地圖';
 const kpis=[...app.querySelectorAll('.kpi')];kpis.forEach((a,i)=>{const dest=[topics,map,must,nations][i];a.setAttribute('role','button');a.tabIndex=0;a.onclick=()=>{if(i===1)evidenceMap.rct();go(dest)};a.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();a.click()}}});
 const tw=el('button','tw','<span>台灣研究</span> <b>'+S.taiwan+' 篇</b> <span>查看文獻 ↗</span>');
@@ -340,7 +340,7 @@ function draw(){
  ${S.terms.length?`<section class="rv"><h2>標題裡的熱門關鍵字</h2><p class="sub">圓圈越大，提到的文章越多。數字是同期成長率。</p><div class="panel"></div></section>`:""}
  <section id="evidence"><h2>證據地圖</h2><div id="heatmap"></div></section>
  <section class="rv"><h2>哪些國家在做研究</h2><p class="sub">顏色越深，文獻越多。約 ${Math.round((S.total-known-st["多國／國際"])/S.total*100)}% 的文獻從摘要看不出國家，另有 ${Math.round(st["多國／國際"]/S.total*100)}% 是多國研究，都沒有畫進地圖。地圖外形：Natural Earth。</p><div class="panel mapbox"><div>${worldHTML(S)}</div><div class="bars">${T.map(n=>bar(n[0],n[1],S.nations[0][1],link({nation:n[0]}))).join("")}</div></div></section>
- <div class="two"><section class="rv"><h2>證據強度的形狀</h2><p class="sub">越上層，證據等級通常越高；越寬，文獻越多。</p><div class="panel">${pyrHTML(S)}</div><p class="note">模擬研究 ${f(S.designs[S.groups.findIndex(g=>g.keys.includes("simulation_study"))])} 篇、質性研究 ${f(S.designs[S.groups.findIndex(g=>g.keys.includes("qualitative"))])} 篇、範疇回顧 ${f(S.designs[S.groups.findIndex(g=>g.keys.includes("scoping_review"))]||0)} 篇不適用這個分層，研究計畫書也沒有列入。</p></section>
+ <div class="two"><section class="rv"><h2>研究設計的分布</h2><p class="sub">越寬代表篇數越多。這裡只看研究設計，不代表單篇研究可不可信。</p><div class="panel">${pyrHTML(S)}</div><p class="note">模擬研究 ${f(S.designs[S.groups.findIndex(g=>g.keys.includes("simulation_study"))])} 篇、質性研究 ${f(S.designs[S.groups.findIndex(g=>g.keys.includes("qualitative"))])} 篇、範疇回顧 ${f(S.designs[S.groups.findIndex(g=>g.keys.includes("scoping_review"))]||0)} 篇沒有列在圖中，研究計畫書也沒有列入。</p></section>
  <section class="rv"><h2>每月收錄篇數</h2><p class="sub">灰色月份改為每週抓取，PubMed 的主題標記較晚補上，所以偏少，不能和藍色直接比。</p><div class="panel">${monthsHTML(S)}</div></section></div>
  <section><h2>優先閱讀清單</h2><div class="row-tools"><p class="sub">${rel}相關 3 分、初篩 4 分以上，最新的在前。分數由 AI 只讀摘要給出，未經人工核對，請以原文為準，不作為臨床決策依據。</p><select id="mt" aria-label="依主題篩選"><option value="">全部主題（${S.must.length}）</option>${S.topics.map(t=>{const n=S.must.filter(a=>a.t.includes(t.t)).length;return n?`<option value="${esc(t.t)}">${esc(t.t)}（${n}）</option>`:"";}).join("")}</select></div><div id="must">${mustHTML(S)}</div></section>
  <section class="rv"><h2>最常出現的期刊</h2><p class="sub">想追蹤新文獻或找投稿方向時可以參考。</p><div class="panel"><div class="bars wide">${S.journals.map(j=>`<div class="bar"><span>${esc(j[0])}</span><span class="tr"><i class="fill" style="width:${j[1]/S.journals[0][1]*100}%"></i></span><span class="v">${f(j[1])}</span></div>`).join("")}</div></div></section>
